@@ -1,0 +1,47 @@
+flowchart TB
+    A([功能开发完成])
+
+    A --> B["基础工程检查<br/>TypeScript · ESLint · 格式 · 构建"]
+
+    B --> C["自动化测试"]
+    C --> C1["单元测试<br/>函数及业务规则"]
+    C --> C2["集成与契约测试<br/>API · 数据库 · 字段"]
+    C --> C3["浏览器 E2E<br/>Playwright · Chrome"]
+
+    C1 & C2 & C3 --> D["真实业务验收"]
+
+    D --> D1["桌面端及移动端<br/>逐入口点击"]
+    D --> D2["真实接口及数据库<br/>完整业务流程"]
+    D --> D3["新用户体验<br/>首次进入到完成任务"]
+
+    D1 & D2 & D3 --> E["专项测试"]
+
+    E --> F1["视觉回归<br/>截图对照 · Pixelmatch"]
+    E --> F2["前端性能<br/>Lighthouse · Performance"]
+    E --> F3["服务端性能<br/>负载 · 压力 · 并发"]
+    E --> F4["稳定性<br/>弱网 · 超时 · 断连恢复"]
+    E --> F5["AI 专项<br/>真实模型 · 失败样本评测"]
+
+    F1 & F2 & F3 & F4 & F5 --> G["测试有效性审查<br/>关键功能损坏时测试能否发现"]
+
+    G --> H{"存在失败项或关键验证缺口？"}
+
+    H -->|有| I["复现问题并保存证据"]
+    I --> J["定位根因并排查同类问题"]
+    J --> K["修复并增加回归用例"]
+    K --> L["定向回归 → 全量回归"]
+    L --> B
+
+    H -->|无| M["生成验收记录<br/>通过 / 失败 / 跳过 / 待核实"]
+    M --> N([允许进入交付准备])
+
+    classDef blue fill:#e6efff,stroke:#5685d6,color:#173d77
+    classDef purple fill:#eee8ff,stroke:#8863d8,color:#472785
+    classDef yellow fill:#fff3d6,stroke:#d6a23c,color:#81540a
+    classDef green fill:#def6eb,stroke:#37a77b,color:#125d43
+    classDef red fill:#ffe5e5,stroke:#df6060,color:#972727
+    class A,B,C,C1,C2,C3 blue
+    class D,D1,D2,D3 purple
+    class E,F1,F2,F3,F4,F5,G,H yellow
+    class I,J,K,L red
+    class M,N green

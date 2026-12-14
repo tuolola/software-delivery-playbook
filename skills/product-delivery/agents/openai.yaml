@@ -1,0 +1,7 @@
+interface:
+  display_name: "产品交付"
+  short_description: "从产品目标选取必要环节，贯通设计、实现、验收与交付"
+  default_prompt: "请使用 $product-delivery 从零实现一个预约网站，交付本地可运行预览，暂不上线。"
+
+policy:
+  allow_implicit_invocation: true

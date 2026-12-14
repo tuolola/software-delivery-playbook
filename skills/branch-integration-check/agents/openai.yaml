@@ -1,0 +1,7 @@
+interface:
+  display_name: "分支集成"
+  short_description: "核对合并方向和独有提交，在保留已有工作的前提下处理冲突"
+  default_prompt: "请使用 $branch-integration-check 核对 feature 到 develop 的合并方向和冲突风险，先不合并。"
+
+policy:
+  allow_implicit_invocation: true

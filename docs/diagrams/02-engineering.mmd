@@ -1,0 +1,46 @@
+flowchart TB
+    A([收到开发需求]) --> B[读取项目规则和现有架构]
+    B --> C{已有成熟实现？}
+
+    C -->|有| D[评估现有能力<br/>优先复用和优化]
+    C -->|没有| E[调研高 Star 开源项目<br/>官方文档及真实源码]
+
+    E --> F[比较技术方案<br/>功能 / 性能 / 成本 / 维护 / 授权]
+    F --> G[关键技术可行性验证]
+    G --> H[确定技术栈和架构]
+    D --> H
+
+    H --> I[参考同类成熟项目目录结构]
+    I --> J[划分模块职责与依赖方向]
+
+    J --> K1[页面及业务模块]
+    J --> K2[共享组件与公共逻辑]
+    J --> K3[API 与数据契约]
+    J --> K4[测试与工程脚本]
+
+    K1 & K2 & K3 & K4 --> L[模块化开发]
+
+    L --> M[统一代码风格<br/>JSDoc · 类型 · 命名 · 异常处理]
+
+    M --> N{代码审查}
+
+    N -->|文件职责过多| O[按职责拆分]
+    N -->|重复实现| P[提取统一入口]
+    N -->|历史兼容残留| Q[迁移调用方及数据<br/>删除旧实现]
+    N -->|过度抽象| R[简化实现]
+
+    O & P & Q & R --> L
+
+    N -->|通过| S[同步文档、示例、测试及调用方]
+    S --> T([进入测试验收])
+
+    classDef blue fill:#e6efff,stroke:#5685d6,color:#173d77
+    classDef purple fill:#eee8ff,stroke:#8863d8,color:#472785
+    classDef yellow fill:#fff3d6,stroke:#d6a23c,color:#81540a
+    classDef green fill:#def6eb,stroke:#37a77b,color:#125d43
+    classDef red fill:#ffe5e5,stroke:#df6060,color:#972727
+    class A,B,D,E,F,G,H blue
+    class I,J,K1,K2,K3,K4,L,M purple
+    class C,N yellow
+    class O,P,Q,R red
+    class S,T green

@@ -1,0 +1,38 @@
+flowchart TB
+    A([产品已上线])
+
+    A --> B1["运营数据<br/>用户反馈 · 访问量 · 成本"]
+    A --> B2["运行监控<br/>CPU · 内存 · 错误 · 延迟"]
+    A --> B3["版本更新<br/>上游依赖 · 新功能 · 协议"]
+
+    B1 & B2 & B3 --> C["明确本轮目标及影响范围"]
+    C --> D["确认权威来源<br/>明确谁对齐谁"]
+    D --> E["检查所有调用方及存量用户"]
+    E --> F["迁移必要业务数据"]
+    F --> G["更新实现及所有消费端"]
+    G --> H["清理旧接口、别名、废弃文件<br/>兼容分支及无效测试"]
+    H --> I["同步 API 文档、示例及版本"]
+    I --> J["全仓库复查"]
+    J --> K["回归测试及正式构建"]
+    K --> L["确认线上存量客户端可用"]
+    L --> M["发布新版本并验收"]
+
+    M --> N{"运行正常？"}
+    N -->|异常| O["回滚并复盘"]
+    O --> C
+    N -->|正常| P["清理确认无引用的旧发布物"]
+
+    P --> Q["更新项目知识库"]
+    Q --> R["提炼经验、规范及 Skills"]
+    R --> A
+
+    classDef blue fill:#e6efff,stroke:#5685d6,color:#173d77
+    classDef purple fill:#eee8ff,stroke:#8863d8,color:#472785
+    classDef green fill:#def6eb,stroke:#37a77b,color:#125d43
+    classDef yellow fill:#fff3d6,stroke:#d6a23c,color:#81540a
+    classDef red fill:#ffe5e5,stroke:#df6060,color:#972727
+    class A,B1,B2,B3,C,D,E blue
+    class F,G,H,I,J,K,L purple
+    class M,P,Q,R green
+    class N yellow
+    class O red

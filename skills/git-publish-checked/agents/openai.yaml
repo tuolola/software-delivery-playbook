@@ -1,0 +1,7 @@
+interface:
+  display_name: "提交与推送"
+  short_description: "逐项筛选本次变更，核查远端目标及推送触发的流水线及结果"
+  default_prompt: "请使用 $git-publish-checked 只提交本次文档改动，保留其他变更，不推送。"
+
+policy:
+  allow_implicit_invocation: true

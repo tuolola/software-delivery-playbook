@@ -1,0 +1,7 @@
+interface:
+  display_name: "打包与交付"
+  short_description: "从目标版本生成可分发产物，复查内容并在独立环境验证"
+  default_prompt: "请使用 $package-delivery 生成正式静态包，在独立目录解压并验证深链接。"
+
+policy:
+  allow_implicit_invocation: true

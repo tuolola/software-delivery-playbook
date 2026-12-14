@@ -1,0 +1,31 @@
+flowchart TB
+    A["Codex 全部历史会话"]
+    B["提取需求、操作、用户纠正<br/>失败原因、解决方案及验收结果"]
+
+    A --> B
+
+    B --> C1["个人开发规范<br/>长期稳定偏好"]
+    B --> C2["可复用 Skills<br/>具体操作流程"]
+    B --> C3["项目知识库<br/>架构、决策及业务背景"]
+    B --> C4["历史案例库<br/>测试证据、踩坑及复盘"]
+
+    C1 & C2 & C3 & C4 --> D["从 0 到 1 总工作流"]
+
+    D --> E["新项目开发"]
+    D --> F["已有项目迭代"]
+    D --> G["故障排查及发布"]
+
+    E & F & G --> H["收集新经验和用户纠正"]
+    H --> I["增量蒸馏 · 去重 · 更新置信度"]
+    I --> B
+
+    classDef source fill:#17365d,color:#fff,stroke:#17365d
+    classDef rules fill:#e6efff,stroke:#5685d6,color:#173d77
+    classDef skill fill:#eee8ff,stroke:#8863d8,color:#472785
+    classDef core fill:#136b52,color:#fff,stroke:#136b52
+    classDef loop fill:#fff3d6,stroke:#d6a23c,color:#81540a
+    class A source
+    class B,C1,C3 rules
+    class C2,C4,E,F,G skill
+    class D core
+    class H,I loop

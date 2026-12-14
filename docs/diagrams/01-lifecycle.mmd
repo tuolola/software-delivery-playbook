@@ -1,0 +1,82 @@
+flowchart TB
+    START([💡 产品想法 / 新需求])
+
+    subgraph S1["第一阶段 · 产品与技术规划"]
+        direction TB
+        A["01 产品规划<br/>用户痛点 · 竞品调研 · 差异化<br/>商业模式 · 成本核算 · 版本划分"]
+        B["02 技术规划<br/>技术栈选型 · 开源项目调研<br/>系统架构 · 数据库 · 接口契约"]
+        C{"03 产品设计"}
+        C1["参考网站<br/>模板及 Block"]
+        C2["交互原型<br/>逐入口复刻"]
+        C3["AI 概念图<br/>视觉及动效设计"]
+        C4["确认设计方案<br/>组件选型 · 素材 · 交互状态"]
+        A --> B --> C
+        C --> C1 & C2 & C3
+        C1 & C2 & C3 --> C4
+    end
+
+    subgraph S2["第二阶段 · 工程建设与开发"]
+        direction TB
+        D["04 工程初始化<br/>Git 仓库 · 标准目录结构<br/>开发环境 · 项目文档 · AI 规则"]
+        E["05 功能开发<br/>模块化 · JSDoc · 公共能力复用<br/>接口对齐 · 多端同步 · 国际化"]
+        F["06 代码质量审查<br/>冗余清理 · 依赖治理 · 旧逻辑清理<br/>职责拆分 · 同类问题排查"]
+        D --> E --> F
+    end
+
+    subgraph S3["第三阶段 · 测试与验收"]
+        direction TB
+        G["07 测试验收"]
+        G1["功能测试<br/>单元 · 集成 · E2E<br/>真实业务链路"]
+        G2["性能测试<br/>Lighthouse · 负载<br/>压力 · 稳定性"]
+        G3["专项测试<br/>视觉回归 · 弱网<br/>AI 评测 · 多端"]
+        G4{"验收是否通过？"}
+        FIX["定位根因<br/>修复同类问题<br/>补充回归用例"]
+        G --> G1 & G2 & G3
+        G1 & G2 & G3 --> G4
+        G4 -->|未通过| FIX
+    end
+
+    subgraph S4["第四阶段 · 交付与上线"]
+        direction TB
+        H["08 交付准备<br/>Git 文件筛选 · 商用授权 · 隐私<br/>文档 · 正式打包 · 独立安装"]
+        I["09 基础设施<br/>域名 · 服务器 · OSS<br/>DNS · HTTPS · 数据迁移"]
+        J["10 正式发布<br/>Git 推送 · CI/CD · 版本管理<br/>部署 · 公网验证 · 业务验收"]
+        J1{"线上验收通过？"}
+        R["回滚至已验证版本<br/>保留日志及失败证据"]
+        H --> I --> J --> J1
+        J1 -->|失败| R
+    end
+
+    subgraph S5["第五阶段 · 运营与持续迭代"]
+        direction TB
+        K["11 产品运营<br/>SEO · 宣传 · 公告 · 用户反馈<br/>开源推广 · 成本复核"]
+        L["12 持续迭代<br/>运行监控 · 故障排查 · 旧产物清理<br/>文档同步 · 日报周报 · 经验蒸馏"]
+        M{"下一轮工作"}
+        K --> L --> M
+    end
+
+    START --> A
+    C4 --> D
+    F --> G
+    FIX --> E
+    G4 -->|通过| H
+    J1 -->|通过| K
+    R --> FIX
+    M -->|新需求| A
+    M -->|技术升级| B
+    M -->|修复问题| E
+
+    classDef start fill:#17365d,color:#fff,stroke:#17365d
+    classDef plan fill:#e6efff,stroke:#5685d6,color:#173d77
+    classDef dev fill:#eee8ff,stroke:#8863d8,color:#472785
+    classDef test fill:#fff3d6,stroke:#d6a23c,color:#81540a
+    classDef deploy fill:#def6eb,stroke:#37a77b,color:#125d43
+    classDef operation fill:#e1f5fa,stroke:#42a5be,color:#155a6c
+    classDef error fill:#ffe5e5,stroke:#df6060,color:#972727
+    class START start
+    class A,B,C,C1,C2,C3,C4 plan
+    class D,E,F dev
+    class G,G1,G2,G3,G4 test
+    class H,I,J,J1 deploy
+    class K,L,M operation
+    class FIX,R error

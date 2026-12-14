@@ -1,0 +1,7 @@
+interface:
+  display_name: "接口与多端对齐"
+  short_description: "确定权威基准，追到客户端、示例和文档，核验真实契约"
+  default_prompt: "请使用 $parity-audit 以上游协议为准，先列出 SDK 和两个客户端的差异。"
+
+policy:
+  allow_implicit_invocation: true

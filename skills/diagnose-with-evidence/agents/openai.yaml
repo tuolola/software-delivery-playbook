@@ -1,0 +1,7 @@
+interface:
+  display_name: "故障取证"
+  short_description: "根据现象构造区分性验证，复现根因并检查相邻功能的同类故障"
+  default_prompt: "请使用 $diagnose-with-evidence 只查运行半小时后越来越卡的原因，保留现状。"
+
+policy:
+  allow_implicit_invocation: true

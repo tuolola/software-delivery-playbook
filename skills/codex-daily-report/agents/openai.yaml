@@ -1,0 +1,7 @@
+interface:
+  display_name: "工作日报与周报"
+  short_description: "以会话和交付记录为据，按项目去重，起草可直接使用的进展"
+  default_prompt: "请使用 $codex-daily-report 按本周实际完成的任务写三条进展，在当前对话中给草稿。"
+
+policy:
+  allow_implicit_invocation: true

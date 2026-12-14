@@ -1,0 +1,53 @@
+flowchart TB
+    A([测试验收通过])
+
+    A --> B["提交前检查<br/>Git 忽略规则 · 无关文件 · 源码完整性"]
+    B --> C["商用授权及隐私检查<br/>第三方依赖 · 素材 · 发布包"]
+    C --> D["同步 README、版本号、示例和更新日志"]
+    D --> E["清理 Mock、调试入口及临时数据"]
+    E --> F["生产构建及独立安装验证"]
+    F --> G{"交付类型"}
+
+    G --> H1["企业官网"]
+    G --> H2["全栈平台 / 后端服务"]
+    G --> H3["SDK / 开源项目"]
+    G --> H4["移动端 / 桌面端 / 应用"]
+
+    H1 --> I1["GitHub + Netlify<br/>或静态包 + Nginx"]
+    H2 --> I2["云服务器<br/>Docker / Node / 数据库"]
+    H3 --> I3["npm 包<br/>Git Tag / GitHub Release"]
+    H4 --> I4["APK / 安装包<br/>Host 应用挂载"]
+
+    I1 --> J["域名及资源配置<br/>NameSilo · OSS · DNS · HTTPS"]
+    I2 --> J
+
+    J --> K["备份及迁移检查"]
+    I3 --> L["版本、依赖及安装验证"]
+    I4 --> L
+
+    K & L --> M{"已获得对应发布授权？"}
+
+    M -->|没有| WAIT([保留待发布产物])
+    M -->|有| N["执行对应发布流程<br/>Git · CI/CD · 部署 · 发布"]
+
+    N --> O{"流水线及发布成功？"}
+    O -->|失败| P["分析日志并修复"]
+    P --> F
+
+    O -->|成功| Q["公网与实际产物验收<br/>访问 · 下载 · 安装 · 核心功能"]
+    Q --> R{"用户实际可用？"}
+
+    R -->|否| S["回滚并恢复服务"]
+    S --> P
+    R -->|是| T([正式上线])
+
+    classDef blue fill:#e6efff,stroke:#5685d6,color:#173d77
+    classDef purple fill:#eee8ff,stroke:#8863d8,color:#472785
+    classDef yellow fill:#fff3d6,stroke:#d6a23c,color:#81540a
+    classDef green fill:#def6eb,stroke:#37a77b,color:#125d43
+    classDef red fill:#ffe5e5,stroke:#df6060,color:#972727
+    class A,B,C,D,E,F blue
+    class H1,H2,H3,H4,I1,I2,I3,I4,J,K,L purple
+    class G,M,O,R,WAIT yellow
+    class N,Q,T green
+    class P,S red

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file:; script-src 'self' file:">
+  <title>软件交付流程图集</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <aside>
+    <header>
+      <small>SOFTWARE DELIVERY</small>
+      <h1>软件交付流程图集</h1>
+    </header>
+    <nav aria-label="选择流程图">
+      <button data-chart="01-lifecycle" aria-pressed="true"><b>01</b>从需求到上线</button>
+      <button data-chart="02-engineering" aria-pressed="false"><b>02</b>技术选型与开发</button>
+      <button data-chart="03-verification" aria-pressed="false"><b>03</b>测试与验收</button>
+      <button data-chart="04-release" aria-pressed="false"><b>04</b>打包与发布</button>
+      <button data-chart="05-iteration" aria-pressed="false"><b>05</b>升级与迭代</button>
+      <button data-chart="06-learning" aria-pressed="false"><b>06</b>知识蒸馏</button>
+    </nav>
+    <section>
+      <h2>阅读提示</h2>
+      <p id="hint">先确定交付终点。验收失败要复现并回归，线上异常要核对恢复版本。</p>
+      <a id="skill" href="../../skills/product-delivery/SKILL.md">对应操作手册 ↗</a>
+    </section>
+    <footer><a href="../../README.md">返回 README</a><span>1 – 6 切图</span></footer>
+  </aside>
+  <main>
+    <div class="tools">
+      <h2 id="title" aria-live="polite">从需求到上线</h2>
+      <div role="group" aria-label="图像缩放">
+        <button id="smaller" aria-label="缩小">−</button>
+        <button id="actual" aria-label="恢复原始大小">100%</button>
+        <button id="larger" aria-label="放大">+</button>
+        <button id="width">适宽</button>
+        <button id="fit">全图</button>
+        <a id="source" href="../diagrams/01-lifecycle.svg" target="_blank" rel="noopener">原图 ↗</a>
+      </div>
+    </div>
+    <div id="canvas" tabindex="0" role="region" aria-label="流程图，可拖动或使用方向键滚动">
+      <img draggable="false" id="image" src="../diagrams/01-lifecycle.svg" alt="从需求到上线">
+    </div>
+    <div class="status">
+      <span id="number">01 / 06</span>
+      <span>拖动平移 · 滚动浏览 · + / − 缩放</span>
+      <a id="mermaid" href="../diagrams/01-lifecycle.mmd">Mermaid 源文件 ↗</a>
+    </div>
+    <noscript>请启用浏览器脚本切换图表，或直接浏览 diagrams 目录里的 SVG。</noscript>
+  </main>
+</body>
+</html>

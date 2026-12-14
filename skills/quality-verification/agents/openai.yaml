@@ -1,0 +1,7 @@
+interface:
+  display_name: "质量验收"
+  short_description: "按风险组织功能、视觉、性能与恢复验证，标记缺失的证据"
+  default_prompt: "请使用 $quality-verification 检查下单流程的回归覆盖，在本地模拟超时和重复回调。"
+
+policy:
+  allow_implicit_invocation: true

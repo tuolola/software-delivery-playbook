@@ -1,0 +1,4 @@
+entry_id,action_id,requirement,role,viewport,page,location,precondition,action,expected,actual,environment,version,status,evidence,reason
+E01,A01,REQ01,访客,1440x900,首页,顶部导航,无登录信息,打开预约,显示可选时段,,本地预览,,待核实,,示例待执行
+E01,A02,REQ01,访客,1440x900,首页,顶部导航,列表已打开,使用键盘返回,焦点回到入口,,本地预览,,待核实,,示例待执行
+E02,A03,REQ01,访客,390x844,首页,底部入口,无登录信息,打开预约,列表可见且主操作未被遮挡,,本地预览,,待核实,,示例待执行

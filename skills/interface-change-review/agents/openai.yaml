@@ -1,0 +1,7 @@
+interface:
+  display_name: "界面设计与验收"
+  short_description: "拆解设计、模板与组件，实测桌面端和移动端的关键交互"
+  default_prompt: "请使用 $interface-change-review 对照提供的设计稿调整登录页，并检查移动端键盘遮挡。"
+
+policy:
+  allow_implicit_invocation: true
