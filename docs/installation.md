@@ -4,6 +4,10 @@
 
 直接阅读和手动复制不需要运行时。以下命令在本仓库根目录执行，安装脚本仅使用 Python 标准库，建议 Python 3.11 或更新版本。可将 `python` 换成环境里的 `python3`。
 
+## 选择安装方式
+
+新目录用[项目生成器](delivery.md)，可以一次创建规则、15 个技能、文档和计划。已有项目使用下面的安装器，按需要选择只装技能。仅试预约应用时可直接在手册根运行 `python -B examples/booking/server.py`，不必安装任何规则。
+
 ## 先试一个项目
 
 把 `../my-project` 替换成已存在的项目根目录。省略 `--apply` 时只列出计划，遇到不同内容会在写入前停止整批操作。
@@ -54,3 +58,9 @@ python scripts/install.py --apply
 - 安装不改 `config.toml`、Git 配置和插件，不创建计划任务，也不会运行[历史检索工具](../tools/insights/README.md)。
 
 官方参考见 [Codex 指令作用域](https://learn.chatgpt.com/docs/agent-configuration/agents-md) 与 [Skills 发现方式](https://learn.chatgpt.com/docs/build-skills)。
+
+## 安装成功却没有按预期选技能
+
+先确认新会话工作目录确实在目标项目中。检查根目录和子目录适用的规则是否相互冲突，实际发现的路径有没有指向另一份同名技能。用 `$product-delivery` 明确点名再试同一个只读请求。显式可用而隐式不稳定时，复查技能描述与触发用例。
+
+已联网或账号能看仓库也不能证明连接器可以读目标资源。用当前会话做一次有权限的最小只读查询，区分工具未加载、账号不符、应用范围不足和资源不存在。不要用扩大所有权限来解决一个仓库的访问问题。

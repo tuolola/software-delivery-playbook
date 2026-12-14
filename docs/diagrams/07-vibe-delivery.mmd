@@ -1,0 +1,55 @@
+flowchart TB
+    GOAL(["一句业务需求 · 交付终点与授权"])
+    AI["16 全程接续<br/>版本 · 任务 · 证据 · 禁止重复的动作"]
+    IDEA["01 验证想法<br/>现有做法 · 最小试验 · 停止条件"]
+    SPEC["02 产品定义<br/>首版范围 · 需求编号 · 失败断言"]
+    STACK["03 技术选型<br/>复用 · 门槛 · 真实样本"]
+    UX["04 交互设计<br/>首个核心页 · 状态 · 组件来源"]
+    ARCH["05 系统架构<br/>数据契约 · 权限 · 事务"]
+    INIT["06 工程初始化<br/>项目规则 · 目录 · 干净环境启动"]
+    DEV["07 功能实现<br/>模块化 · 保存后回读 · 取消"]
+    REVIEW["08 审查<br/>基线 · 反例 · 修复与复查"]
+    TEST["09 测试验收<br/>回归 · 压力 · 弱网 · 实际回执"]
+    SAFE["10 安全隐私<br/>隔离 · 留存 · 依赖与许可"]
+    READY{"关键证据<br/>是否齐全"}
+    FIX["复现首个失败<br/>修复同类问题 · 重跑"]
+    PREVIEW(["预览交付 · 标明模拟范围"])
+    PACK["11 打包<br/>版本摘要 · 独立安装"]
+    ZIP(["独立交付包"])
+    INFRA["12 基础设施<br/>托管 · 域名 · 备份与恢复"]
+    WAIT(["待发布 · 保留已验产物"])
+    PROD["13 正式发布<br/>提交 · 流水线 · 运行版本"]
+    VERIFY{"用户路径<br/>验证通过"}
+    RESTORE["停扩散 · 恢复原版<br/>复查期间新写入"]
+    LIVE(["上线确认 · 真实入口与结果"])
+    OPS["14 运营复盘<br/>成功率 · 成本 · 反馈"]
+    ITERATE["15 迭代<br/>决定下一版 · 增加回归"]
+
+    GOAL --> AI --> IDEA --> SPEC --> STACK
+    STACK --> UX & ARCH
+    UX & ARCH --> INIT --> DEV --> REVIEW
+    REVIEW --> TEST & SAFE
+    TEST & SAFE --> READY
+    READY -->|否| FIX --> DEV
+    READY -->|仅预览| PREVIEW
+    READY -->|需要产物| PACK
+    PACK -->|交付文件| ZIP
+    PACK -->|准备上线| INFRA
+    INFRA -->|未获发布授权| WAIT
+    INFRA -->|目标和授权齐全| PROD --> VERIFY
+    VERIFY -->|失败| RESTORE --> FIX
+    VERIFY -->|通过| LIVE --> OPS --> ITERATE
+    ITERATE -.->|影响范围变化| SPEC
+
+    classDef ink fill:#17365d,color:#fff,stroke:#17365d
+    classDef scope fill:#e6efff,stroke:#5685d6,color:#173d77
+    classDef work fill:#eee8ff,stroke:#8863d8,color:#472785
+    classDef evidence fill:#fff3d6,stroke:#d6a23c,color:#81540a
+    classDef result fill:#def6eb,stroke:#37a77b,color:#125d43
+    classDef stop fill:#ffe5e5,stroke:#df6060,color:#972727
+    class GOAL,AI ink
+    class IDEA,SPEC,STACK,UX,ARCH,OPS,ITERATE scope
+    class INIT,DEV,REVIEW,PACK,INFRA,PROD work
+    class TEST,SAFE,READY,VERIFY,WAIT evidence
+    class PREVIEW,ZIP,LIVE result
+    class FIX,RESTORE stop

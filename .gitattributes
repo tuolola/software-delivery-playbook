@@ -2,3 +2,4 @@
 *.svg text eol=lf
 *.mmd text eol=lf
 *.cmd text eol=crlf
+*.png binary

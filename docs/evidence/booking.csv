@@ -1,0 +1,9 @@
+entry_id,action_id,requirement,role,viewport,page,location,precondition,action,expected,actual,environment,version,status,evidence,reason
+E01,A01,R01,访客,1280x900,预约页,时段选择,全新库,查看时段并尝试选择满额项,余位正确且满额项禁用,余位1/4/0/3，满额项禁用且提交返回409,独立HTTP + Chromium,studio-1,通过,booking-desktop.png,
+E02,A02,R03,已预约访客,390x844,结果页,当前预约,已有预约,刷新并另约,原单保留且无第二单,刷新后找到原时段，第二次新预约被拒绝,独立HTTP + Chromium,studio-1,通过,booking-confirmed.png,
+E01,A03,R02,访客,API,预约页,确认预约,保留原请求键,重放再换参,同键相同结果且异参冲突,同键返回原编号，换参返回409，库存没有二次变化,独立HTTP + SQLite,studio-1,通过,http-tests.txt,
+E01,A04,R02,多个独立访客,API,预约页,最后一位,剩一位,同时提交,仅一次成功且取消后恢复,12人争最后一位，1成功、11约满，取消后恢复1,独立HTTP + SQLite,studio-1,通过,rehearsal.json,
+E02,A05,R03,另一会话,API,结果页,查询和取消,第一会话已有订单,第二会话查询及取消,不返回原单且不能取消,另一会话的当前预约为空，取消返回404，余位不变,独立HTTP + SQLite,studio-1,通过,http-tests.txt,
+E02,A06,R04,已预约访客,API,结果页,取消,已取消又重约,重放原取消及提交,新单有效旧单不复活,重复取消仅作用于旧单，重放旧提交仍是已取消,独立HTTP + SQLite,studio-1,通过,http-tests.txt,
+E03,A07,R03,访客,390x844,状态待确认,重新查询预约,写入后丢回执和首次回读,恢复查询,原单可见且未再次写入,丢弃响应和首次回读后显示待确认，恢复查询找回原单，写请求1次,Chromium + 受控断线,studio-1,通过,browser.json,
+E01,A08,R01,键盘用户,320x720,预约页,确认预约,可选时段,只用键盘选中并确认,无横向溢出且键盘可完成,四档宽度无横向溢出，320宽度以Tab、空格、回车完成,Chromium 模拟视口,studio-1,通过,browser.json,

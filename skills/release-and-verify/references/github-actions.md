@@ -11,3 +11,16 @@
 | 交付后 | 运行中的版本是否与此次产物一致，实际入口是否完成核心任务 |
 
 无匹配任务时检查过滤、权限与事件类型。失败优先读首个有意义的错误并脱敏。重试前确认是否已部分写入数据或发布包，避免重复发版。
+
+## 按最终提交查证
+
+```sh
+git rev-parse HEAD
+git ls-remote --heads origin refs/heads/main
+gh run list --commit <完整提交号> --json databaseId,headSha,event,status,conclusion,url
+gh run view <运行号> --json headSha,status,conclusion,jobs,url
+```
+
+尖括号替换成实际值，分支按目标选择。也可通过已获权限的 GitHub 界面或连接器查询。[工作流过滤条件](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)和[运行历史](https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history)分别核对。
+
+若文档改动未匹配 `paths` 或被 `paths-ignore` 排除，记录“未触发”与证据。若匿名访问报错，先核对授权、仓库与事件，不把权限错误当成流水线失败。合并队列或压缩合并时分开保存源提交与接收分支最终提交。矩阵中只要必需平台失败，就不能汇报全部通过。

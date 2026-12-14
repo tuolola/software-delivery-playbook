@@ -1,0 +1,15 @@
+test_a01_inventory_and_full (test_booking.Booking.test_a01_inventory_and_full) ... ok
+test_a02_refresh_and_one_active (test_booking.Booking.test_a02_refresh_and_one_active) ... ok
+test_a03_retry_and_key_mismatch (test_booking.Booking.test_a03_retry_and_key_mismatch) ... ok
+test_a04_last_seat (test_booking.Booking.test_a04_last_seat) ... ok
+test_a05_isolation (test_booking.Booking.test_a05_isolation) ... ok
+test_a06_delayed_cancel_and_replay (test_booking.Booking.test_a06_delayed_cancel_and_replay) ... ok
+test_a07_lost_reply (test_booking.Booking.test_a07_lost_reply) ... ok
+test_allowlist_and_invalid_package (test_booking.Booking.test_allowlist_and_invalid_package) ... ok
+test_negative_control_detects_inventory_bug (test_booking.Booking.test_negative_control_detects_inventory_bug) ... ok
+test_own_demo_boundaries (test_booking.Booking.test_own_demo_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.119s
+
+OK

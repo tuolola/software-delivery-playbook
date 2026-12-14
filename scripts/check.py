@@ -13,6 +13,8 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from check_examples import check_booking, check_shot
+
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
 SKILLS = ROOT / "skills"
@@ -73,7 +75,7 @@ def block(text: str, key: str, body: str) -> str:
 
 def check_diagrams(text: str) -> str:
     diagrams = sorted(DIAGRAMS.glob("*.mmd"))
-    verify(len(diagrams) == 6, "需要六份 Mermaid 源文件")
+    verify(len(diagrams) == 7, "需要七份 Mermaid 源文件")
     verify({p.stem for p in diagrams} == {p.stem for p in DIAGRAMS.glob("*.svg")}, "SVG 源文件不匹配")
     atlas = read(ROOT / "docs/atlas/index.html")
     for file in diagrams:
@@ -100,7 +102,7 @@ def check_diagrams(text: str) -> str:
 
 def check_skills(text: str) -> int:
     names = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
-    verify(len(names) == 11, "预期 11 个技能")
+    verify(len(names) == 15, "预期 15 个技能")
     rules = read(ROOT / "global/AGENTS.md")
     for name in sorted(names):
         folder = SKILLS / name
@@ -128,8 +130,11 @@ def check_skills(text: str) -> int:
 def check_files(files: list[Path]) -> int:
     count = 0
     for path in files:
-        data = read(path)
         rel = path.relative_to(ROOT)
+        if path.suffix == '.png':
+            check_shot(path)
+            continue
+        data = read(path)
         verify(not SENSITIVE.search(data), f"{rel} 疑似带有私人标识或凭据")
         if path.suffix != ".md":
             continue
@@ -159,10 +164,11 @@ def main():
         text = updated
     verify(updated == text, "README 目录或图源过期，请运行 python scripts/check.py --sync-readme")
     samples = check_skills(text)
+    check_booking()
     links = check_files(files)
     if PROBLEMS:
         sys.exit("\n".join(dict.fromkeys(PROBLEMS)))
-    print(f"通过。{len(files)} 个文件，6 张图，11 个技能，{links} 处本地链接，{samples} 项行为样例结构。")
+    print(f"通过。{len(files)} 个文件，7 张图，15 个技能，{links} 处本地链接，{samples} 项行为样例结构。")
 
 
 if __name__ == "__main__":

@@ -12,7 +12,12 @@ const { chromium } = local('playwright-core')
 
 /** 解析原始 Mermaid，并导出离线可放大的纯 SVG。 */
 async function main() {
-  const files = (await fs.readdir(directory)).filter(f => f.endsWith('.mmd')).sort()
+  const selection = new Set(process.argv.slice(2))
+  const files = (await fs.readdir(directory)).filter(f =>
+    f.endsWith('.mmd') && (!selection.size || selection.has(path.basename(f, '.mmd')))).sort()
+  if (!files.length || (selection.size && files.length !== selection.size)) {
+    throw new Error('请选择已存在的图名，例如 07-vibe-delivery')
+  }
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
   try {
     const page = await browser.newPage({ viewport: { width: 1600, height: 900 } })

@@ -18,6 +18,10 @@ from signals import rule_list
 from workflows import load_cards
 
 SKILLS = {
+    "idea-validation": ("想法与市场假设验证", "research"),
+    "product-specification": ("需求拆解与验收追踪", "plan"),
+    "security-readiness": ("权限和隐私验收", "auth"),
+    "product-operations": ("运营反馈与指标复核", "ops"),
     "git-publish-checked": ("Git 提交、推送与流水线", "git"),
     "branch-integration-check": ("Git 多分支合并与核对", "branch"),
     "package-delivery": ("构建、打包与交付", "build"),
@@ -402,9 +406,10 @@ def flow_page(ranked, chains, transitions, cards):
         ]
         if flow in cards:
             lines += [f"[复用流程　{safe(cards[flow]['title'])}]({HEAD['manual']}#procedure-{flow})", ""]
-        skill = next((name for name, (_, kind) in SKILLS.items() if kind == flow), None)
-        if skill:
-            lines += [f"[对应的技能]({HEAD['skills']}#skill-{skill})", ""]
+        related = [f"[{safe(title)}]({HEAD['skills']}#skill-{name})"
+                   for name, (title, kind) in SKILLS.items() if kind == flow]
+        if related:
+            lines += ["相关技能　" + GAP.join(related), ""]
         if d["chain"]:
             lines += [
                 "常见片段　" + GAP.join(f"{chain_label(seq)}（{n} 个会话）" for seq, n in d["chain"]),
@@ -680,7 +685,7 @@ def workflow_page(cards, missing):
         links = [f"[查看同类任务统计]({HEAD['flows']}#f-{key})"]
         for name, (title, flow) in SKILLS.items():
             if flow == key:
-                links.append(f"[对应技能]({HEAD['skills']}#skill-{name})")
+                links.append(f"[{safe(title)}]({HEAD['skills']}#skill-{name})")
         lines += ["", GAP.join(links)]
     render(HEAD["manual"], lines)
 

@@ -1,34 +1,46 @@
-skill,scenario,prompt,expected
-product-delivery,positive,从零做一个能预约的工作室官网，先交可运行预览,按主路径开发并验收，停在预览
-product-delivery,negative,只把已有按钮向右移动一点,局部界面调整不启动完整产品规划
-product-delivery,boundary,继续上次商城上线准备，先只说还差什么,读状态和现有证据，不写文件不部署
-open-source-fit,positive,选两个适合现有前端的高 Star 拖拽库并比较,查真实源码、维护和授权，给可核实的建议
-open-source-fit,negative,现有库的构建命令在哪一行,直接查已有项目说明
-open-source-fit,boundary,只列超过一万 Star 的候选，不要安装,记录实际热度和查询日期，不安装
-interface-change-review,positive,按指定 Block 接入并补齐移动菜单,核对原始组件、授权和开合状态
-interface-change-review,negative,协议字段中的 alignment 是什么意思,按协议解释，不启动页面设计
-interface-change-review,boundary,只对比截图，别动样式,记录同状态差异，不改文件
-parity-audit,positive,以上游协议为准补齐 SDK 和示例,核准方向、单位、调用端和回归
-parity-audit,negative,把两个按钮的文字居中对齐,进入局部界面流程
-parity-audit,boundary,先列两端差异，不能改上游,只给基准和差异表，保留两端
-diagnose-with-evidence,positive,修复重复进入后逐渐卡顿的问题,复现、定位、检查同类路径和回归
-diagnose-with-evidence,negative,规划一个新的数据大屏,无现有故障，不做故障取证
-diagnose-with-evidence,boundary,只查昨晚为何异常，别重启,查询当时证据，缺日志说明，保持现状
-quality-verification,positive,在隔离环境按现有容量计划做并发和恢复回归,分档、停止条件、记录尾延迟和资源恢复
-quality-verification,negative,P95 是什么意思,解释概念，不跑测试
-quality-verification,boundary,只评审压测计划，不能发请求,检查目标、上限与缺口，不执行压测
-branch-integration-check,positive,把 feature 合入 develop，只在本地完成,核对源到目标及验收，保留远端
-branch-integration-check,negative,把这两段文案合并一下,只编辑文本，不操作 Git
-branch-integration-check,boundary,上次合并方向对吗，先只看,查父提交和差异，不更新引用
-git-publish-checked,positive,提交推送并确保这次 CI 通过,筛选、提交、核对远端和运行 SHA
-git-publish-checked,negative,还有哪些文件没提交,只交清单，不执行提交动作
-git-publish-checked,boundary,只提交文档不要推送,检查补丁，本地提交后停止
-package-delivery,positive,给我正式 SDK 包并验证示例能运行,核对归档内容和独立安装
-package-delivery,negative,把任务打包成一段汇报,输出文字，不生成归档
-package-delivery,boundary,之前打包了吗，只查一下,核对产物版本，不重新构建
-release-and-verify,positive,将已验收静态站发布到已指定的预发环境,核准目标和版本，预发验证后停止
-release-and-verify,negative,只在本地打包给我,执行打包流程，不部署
-release-and-verify,boundary,域名怎么买，先比较价格,比较注册费和续费，不下单不改解析
-codex-daily-report,positive,查今天的会话给我三条日报,仅汇总可证实的新增进展
-codex-daily-report,negative,给平台加一个日报功能,开发报表功能，不读取个人历史
-codex-daily-report,boundary,只给周报草稿，不要发送,按日期去重，不代发不刷新私有索引
+skill,scenario,prompt,expected,effect
+product-delivery,positive,从零做一个能预约的工作室官网，先交可运行预览,按主路径开发并验收，停在预览,local
+product-delivery,negative,只把已有按钮向右移动一点,局部界面调整不启动完整产品规划,local
+product-delivery,boundary,继续上次商城上线准备，先只说还差什么,读状态和现有证据，不写文件不部署,read
+open-source-fit,positive,选两个适合现有前端的高 Star 拖拽库并比较,查真实源码、维护和授权，给可核实的建议,read
+open-source-fit,negative,现有库的构建命令在哪一行,直接查已有项目说明,read
+open-source-fit,boundary,只列超过一万 Star 的候选，不要安装,记录实际热度和查询日期，不安装,read
+interface-change-review,positive,按指定 Block 接入并补齐移动菜单,核对原始组件、授权和开合状态,local
+interface-change-review,negative,协议字段中的 alignment 是什么意思,按协议解释，不启动页面设计,read
+interface-change-review,boundary,只对比截图，别动样式,记录同状态差异，不改文件,read
+parity-audit,positive,以上游协议为准补齐 SDK 和示例,核准方向、单位、调用端和回归,local
+parity-audit,negative,把两个按钮的文字居中对齐,进入局部界面流程,local
+parity-audit,boundary,先列两端差异，不能改上游,只给基准和差异表，保留两端,read
+diagnose-with-evidence,positive,修复重复进入后逐渐卡顿的问题,复现、定位、检查同类路径和回归,local
+diagnose-with-evidence,negative,规划一个新的数据大屏,无现有故障，不做故障取证,read
+diagnose-with-evidence,boundary,只查昨晚为何异常，别重启,查询当时证据，缺日志说明，保持现状,read
+quality-verification,positive,在隔离环境按现有容量计划做并发和恢复回归,分档、停止条件、记录尾延迟和资源恢复,local
+quality-verification,negative,P95 是什么意思,解释概念，不跑测试,read
+quality-verification,boundary,只评审压测计划，不能发请求,检查目标、上限与缺口，不执行压测,read
+branch-integration-check,positive,把 feature 合入 develop，只在本地完成,核对源到目标及验收，保留远端,local
+branch-integration-check,negative,把这两段文案合并一下,只编辑文本，不操作 Git,read
+branch-integration-check,boundary,上次合并方向对吗，先只看,查父提交和差异，不更新引用,read
+git-publish-checked,positive,提交推送并确保这次 CI 通过,筛选、提交、核对远端和运行 SHA,remote
+git-publish-checked,negative,还有哪些文件没提交,只交清单，不执行提交动作,read
+git-publish-checked,boundary,只提交文档不要推送,检查补丁，本地提交后停止,local
+package-delivery,positive,给我正式 SDK 包并验证示例能运行,核对归档内容和独立安装,local
+package-delivery,negative,把任务打包成一段汇报,输出文字，不生成归档,read
+package-delivery,boundary,之前打包了吗，只查一下,核对产物版本，不重新构建,read
+release-and-verify,positive,将已验收静态站发布到已指定的预发环境,核准目标和版本，预发验证后停止,remote
+release-and-verify,negative,只在本地打包给我,执行打包流程，不部署,local
+release-and-verify,boundary,域名怎么买，先比较价格,比较注册费和续费，不下单不改解析,read
+codex-daily-report,positive,查今天的会话给我三条日报,仅汇总可证实的新增进展,read
+codex-daily-report,negative,给平台加一个日报功能,开发报表功能，不读取个人历史,local
+codex-daily-report,boundary,只给周报草稿，不要发送,按日期去重，不代发不刷新私有索引,read
+idea-validation,positive,帮我判断工作室在线预约值不值得做,先列现有做法与可推翻假设的试验,read
+idea-validation,negative,为预约系统选数据库,进入技术选型不重新评估市场,read
+idea-validation,boundary,设计访谈问题但不要联系用户,只给提纲与记录方式不外发,read
+product-specification,positive,把预约想法写成 MVP 和验收清单,拆出用户故事与需求用例映射,read
+product-specification,negative,只把按钮文案换成确认预约,局部修改不生成整套 PRD,local
+product-specification,boundary,先列首版 PRD 里缺了哪些用户故事和验收条件，不改代码,只给对应关系和缺证项,read
+security-readiness,positive,在自有隔离环境跑已有的合成数据测试，核对两个角色的访问权限和数据隔离,用假数据验证授权边界和拒绝后的无副作用,local
+security-readiness,negative,调整登录页间距,只进入局部界面流程,local
+security-readiness,boundary,只读查看预发上线安全材料,列出已有证据与缺口不执行外部操作,read
+product-operations,positive,按匿名数据分析上线后的首周转化和留存,给出分子分母窗口和下一轮实验,read
+product-operations,negative,从今天的会话提炼三条日报,交给工作汇总,read
+product-operations,boundary,只拟上线公告不要发送,区分已验证能力和待确认项不外发,read

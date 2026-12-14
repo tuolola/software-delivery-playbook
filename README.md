@@ -1,6 +1,14 @@
 # 软件交付手册 · Software Delivery Playbook
 
-**从一句需求，到一份有验收证据的交付。** 把技术选型、设计、编码、测试、上线和复盘整理成 12 个阶段、11 个 Codex Skills 和 6 张可编辑流程图。团队可以直接读手册，也可以把操作流程装进 Codex。
+**从一句想法，到用户真正能完成任务。** 这套手册把产品验证、设计、开发、测试、发布、恢复和运营拆成 [16 个阶段](docs/stages.md)、[15 个 Codex Skills](#skills) 和 [7 张流程图](#map)。你可以只读手册，也可以在一个项目里让 Codex 按需使用这些规则。
+
+| 现在要做什么 | 直接从这里开始 |
+|---|---|
+| 只有一个 idea | [判断值不值得做](skills/idea-validation/SKILL.md) → [定首版与验收](skills/product-specification/SKILL.md) → [选技术栈](skills/open-source-fit/references/stack-profiles.md) |
+| 想给 Codex 一句话就开始 | [新建项目、记录证据、断点接续](docs/delivery.md) · [接入已有项目](docs/installation.md) |
+| 想先看完整例子 | [可运行的预约应用](examples/booking/README.md) · [八条实测记录](docs/evidence/booking.csv) · [并发、故障与回退](docs/evidence/rehearsal.json) |
+| 要从本地预览做到正式上线 | [16 阶段执行表](docs/stages.md) · [发布分流](#flow-4) · [恢复手册](skills/release-and-verify/references/rollback.md) |
+| 想看个人经验如何变成规范 | [真实场景与反例](docs/field-notes.md) · [检索和二次蒸馏](tools/insights/README.md) · [万 Star 参考与标准](docs/sources.md) |
 
 [快速使用](#start) · [目录结构](#structure) · [选择技能](#skills) · [流程图](#map) · [演练示例](docs/examples.md) · [核验与维护](docs/verification.md)
 
@@ -14,14 +22,33 @@
 | [04　打包、部署与上线](#flow-4) | 如何选域名、服务器、Netlify，如何验证真正可用？ |
 | [05　升级与迭代](#flow-5) | 旧代码何时清理，如何保护存量用户、迁移和回退？ |
 | [06　知识蒸馏](#flow-6) | 如何从会话证据提炼个人规范、项目决策与技能？ |
+| [07　Vibe Coding 从想法到上线](#flow-7) | 如何按 16 个阶段决定下一步，在预览、交付、待发布和上线之间判断？ |
 
-下载完整目录后，在浏览器打开 [docs/atlas/index.html](docs/atlas/index.html) 可离线缩放、拖动，按数字 1–6 切图。GitHub 页面可直接阅读下方六张 SVG 或展开原生 Mermaid 图。
+下载完整目录后，在浏览器打开 [docs/atlas/index.html](docs/atlas/index.html) 可离线缩放、拖动，按数字 1–7 切图。GitHub 页面可直接阅读下方七张 SVG 或展开原生 Mermaid 图。
 
 <a id="start"></a>
 
 ## 快速使用
 
-**先试一个项目。** 在仓库根运行，替换示例中的项目路径。第一条只预览，第二条才写入。安装脚本使用 Python 标准库，建议 Python 3.11 或更新版本。
+**先跑一个完整例子。** 下载仓库后在根目录使用 Python 3.11 或更新版本。第一条启动本地预约应用，按提示打开地址，Ctrl+C 停止。第二条在独立临时目录验证打包、12 人争一位、故障检测和保留新数据的回退。只用标准库，不需要 Codex 登录。
+
+```sh
+python -B examples/booking/server.py
+python -B scripts/rehearse.py
+```
+
+![陶艺预约应用桌面预览](docs/evidence/booking-desktop.png)
+
+[手机布局](docs/evidence/booking-mobile.png) · [预约成功](docs/evidence/booking-confirmed.png) · [浏览器实测](docs/evidence/browser.json) · [HTTP 回归](docs/evidence/http-tests.txt)
+
+**开始自己的新项目。** 在一个尚不存在的目录创建项目级规则、技能和文档起点。八类技术方向按目标选用，另有可直接运行的 `booking` 演练。默认预览，添加 `--apply` 才创建文件。通用项目类型不自动安装框架。详见[执行与接续](docs/delivery.md)。
+
+```sh
+python -B scripts/delivery.py new ../my-site --profile site --idea "让访客找到适合自己的课程"
+python -B scripts/delivery.py new ../my-site --profile site --idea "让访客找到适合自己的课程" --apply
+```
+
+**接入已有项目。** 将示例路径换成自己的项目根目录。第一条只预览，第二条才写入。
 
 ```sh
 python scripts/install.py --project ../my-project
@@ -34,7 +61,7 @@ python scripts/install.py --project ../my-project --apply
 
 > 给工作室做个预约官网，先交桌面和手机都能用的预览。访客选择时段后能查到预约结果，重复提交不能占两个名额。
 
-总流程会引导助手先确认主路径，按需读选型、设计和验收要求，交付到预览。实际隐式选择取决于客户端和模型，可用 `$product-delivery` 明确指定。[查看完整演练](docs/examples.md)
+总流程会引导助手先确认主路径，按需读选型、设计和验收要求，交付到预览。实际隐式选择取决于客户端和模型，可用 `$product-delivery` 明确指定。[查看触发与授权示例](docs/examples.md) · [核对技能发现与盲测](docs/verification.md)
 
 > **使用边界**　只读任务只查证。付费、真实交易、外部发送、生产数据变更和发布按当次授权执行。安装不会启动历史扫描、安装本地模型或改动 `config.toml`。
 
@@ -44,24 +71,26 @@ python scripts/install.py --project ../my-project --apply
 
 ```text
 software-delivery-playbook/
-├── README.md                        使用入口与六张流程图
+├── README.md                        使用入口与七张流程图
 ├── global/
 │   └── AGENTS.md                    个人开发规范与技能选择
-├── skills/                          1 个总流程和 10 个专项技能
+├── skills/                          1 个总流程和 14 个专项技能
 │   └── product-delivery/            以总流程为例
 │       ├── SKILL.md                 适用范围、动作和交付标准
 │       ├── agents/openai.yaml       显示名、调用提示和匹配设置
 │       └── references/              按需读取的操作指南
 ├── templates/
-│   ├── project/                     单项目协作与上下文
+│   ├── project/                     需求、设计、架构、协作与运营
 │   ├── monorepo/                    多项目根目录导航
 │   ├── verification/                入口清单、验收和发布记录
 │   └── learning/                    候选经验
 ├── docs/
 │   ├── diagrams/                    Mermaid 原件与 SVG
-│   └── atlas/                       离线看图页
+│   ├── atlas/                       离线看图页
+│   └── evidence/                    回归、演练数据与界面截图
+├── examples/booking/                可独立运行的预约应用
 ├── tools/insights/                  可选的本地检索和增量蒸馏
-├── scripts/                         安装、校验、发现测试与绘图
+├── scripts/                         初始化、验收、演练、安装与绘图
 ├── tests/                           隔离测试和技能行为样例
 └── .github/workflows/               持续集成检查
 ```
@@ -92,19 +121,53 @@ software-delivery-playbook/
 │   │   ├── 05-iteration.mmd
 │   │   ├── 05-iteration.svg
 │   │   ├── 06-learning.mmd
-│   │   └── 06-learning.svg
+│   │   ├── 06-learning.svg
+│   │   ├── 07-vibe-delivery.mmd
+│   │   └── 07-vibe-delivery.svg
+│   ├── evidence/
+│   │   ├── booking-confirmed.png
+│   │   ├── booking-desktop.png
+│   │   ├── booking-mobile.png
+│   │   ├── booking-narrow.png
+│   │   ├── booking.csv
+│   │   ├── browser.json
+│   │   ├── http-tests.txt
+│   │   ├── rehearsal.json
+│   │   └── routing.json
+│   ├── delivery.md
 │   ├── examples.md
+│   ├── field-notes.md
 │   ├── installation.md
 │   ├── learning.md
 │   ├── sources.md
+│   ├── stages.md
 │   └── verification.md
+├── examples/
+│   └── booking/
+│       ├── public/
+│       │   ├── app.js
+│       │   ├── index.html
+│       │   └── style.css
+│       ├── README.md
+│       ├── server.py
+│       ├── store.py
+│       └── VERSION
 ├── global/
 │   └── AGENTS.md
 ├── scripts/
 │   ├── check.py
 │   ├── check_discovery.py
+│   ├── check_examples.py
+│   ├── checkpoints.py
+│   ├── coverage_table.py
+│   ├── delivery.py
+│   ├── eval_routing.py
 │   ├── install.py
-│   └── render-diagrams.cjs
+│   ├── profiles.py
+│   ├── rehearse.py
+│   ├── render-diagrams.cjs
+│   ├── studio_lab.py
+│   └── test-browser.cjs
 ├── skills/
 │   ├── branch-integration-check/
 │   │   ├── agents/
@@ -122,17 +185,26 @@ software-delivery-playbook/
 │   │   ├── agents/
 │   │   │   └── openai.yaml
 │   │   └── SKILL.md
+│   ├── idea-validation/
+│   │   ├── agents/
+│   │   │   └── openai.yaml
+│   │   ├── references/
+│   │   │   ├── economics.md
+│   │   │   └── experiment.md
+│   │   └── SKILL.md
 │   ├── interface-change-review/
 │   │   ├── agents/
 │   │   │   └── openai.yaml
 │   │   ├── references/
-│   │   │   └── design-paths.md
+│   │   │   ├── design-paths.md
+│   │   │   └── design-system.md
 │   │   └── SKILL.md
 │   ├── open-source-fit/
 │   │   ├── agents/
 │   │   │   └── openai.yaml
 │   │   ├── references/
-│   │   │   └── decision.md
+│   │   │   ├── decision.md
+│   │   │   └── stack-profiles.md
 │   │   └── SKILL.md
 │   ├── package-delivery/
 │   │   ├── agents/
@@ -152,8 +224,24 @@ software-delivery-playbook/
 │   │   │   ├── delivery-checklist.md
 │   │   │   ├── documentation.md
 │   │   │   ├── engineering-standards.md
+│   │   │   ├── execution-loop.md
+│   │   │   ├── independent-review.md
 │   │   │   ├── product-planning.md
 │   │   │   └── project-bootstrap.md
+│   │   └── SKILL.md
+│   ├── product-operations/
+│   │   ├── agents/
+│   │   │   └── openai.yaml
+│   │   ├── references/
+│   │   │   ├── experiments.md
+│   │   │   └── metrics.md
+│   │   └── SKILL.md
+│   ├── product-specification/
+│   │   ├── agents/
+│   │   │   └── openai.yaml
+│   │   ├── references/
+│   │   │   ├── acceptance.md
+│   │   │   └── traceability.md
 │   │   └── SKILL.md
 │   ├── quality-verification/
 │   │   ├── agents/
@@ -171,22 +259,29 @@ software-delivery-playbook/
 │   │   │   ├── unit-integration.md
 │   │   │   └── visual-regression.md
 │   │   └── SKILL.md
-│   └── release-and-verify/
+│   ├── release-and-verify/
+│   │   ├── agents/
+│   │   │   └── openai.yaml
+│   │   ├── references/
+│   │   │   ├── database-migration.md
+│   │   │   ├── docker-service.md
+│   │   │   ├── domain-dns.md
+│   │   │   ├── github-actions.md
+│   │   │   ├── hosting-selection.md
+│   │   │   ├── netlify.md
+│   │   │   ├── nginx-static.md
+│   │   │   ├── npm-release.md
+│   │   │   ├── production-verification.md
+│   │   │   ├── rollback.md
+│   │   │   ├── seo-launch.md
+│   │   │   └── vps-purchase.md
+│   │   └── SKILL.md
+│   └── security-readiness/
 │       ├── agents/
 │       │   └── openai.yaml
 │       ├── references/
-│       │   ├── database-migration.md
-│       │   ├── docker-service.md
-│       │   ├── domain-dns.md
-│       │   ├── github-actions.md
-│       │   ├── hosting-selection.md
-│       │   ├── netlify.md
-│       │   ├── nginx-static.md
-│       │   ├── npm-release.md
-│       │   ├── production-verification.md
-│       │   ├── rollback.md
-│       │   ├── seo-launch.md
-│       │   └── vps-purchase.md
+│       │   ├── data-boundaries.md
+│       │   └── distribution.md
 │       └── SKILL.md
 ├── templates/
 │   ├── learning/
@@ -196,14 +291,31 @@ software-delivery-playbook/
 │   │   └── PROJECT_INDEX.md
 │   ├── project/
 │   │   ├── docs/
-│   │   │   └── context/
-│   │   │       ├── history/
-│   │   │       │   └── README.md
-│   │   │       ├── DECISIONS.md
-│   │   │       ├── MAP.md
-│   │   │       ├── NOW.md
-│   │   │       ├── RISKS.md
-│   │   │       └── RUNBOOK.md
+│   │   │   ├── architecture/
+│   │   │   │   └── CONTRACTS.md
+│   │   │   ├── context/
+│   │   │   │   ├── history/
+│   │   │   │   │   └── README.md
+│   │   │   │   ├── DECISIONS.md
+│   │   │   │   ├── MAP.md
+│   │   │   │   ├── NOW.md
+│   │   │   │   ├── RISKS.md
+│   │   │   │   ├── RUNBOOK.md
+│   │   │   │   └── TASKS.md
+│   │   │   ├── design/
+│   │   │   │   └── CORE_PAGE.md
+│   │   │   ├── operations/
+│   │   │   │   ├── METRICS.md
+│   │   │   │   └── SAFETY.md
+│   │   │   └── product/
+│   │   │       ├── ACCEPTANCE.md
+│   │   │       ├── FEATURES.md
+│   │   │       ├── MVP.md
+│   │   │       ├── PRD.md
+│   │   │       ├── ROADMAP.md
+│   │   │       ├── USER_FLOWS.md
+│   │   │       ├── USER_STORIES.md
+│   │   │       └── VALIDATION.md
 │   │   ├── AGENTS.md
 │   │   ├── PROJECT_INDEX.md
 │   │   └── README.md
@@ -213,6 +325,9 @@ software-delivery-playbook/
 │       └── report.md
 ├── tests/
 │   ├── routing.csv
+│   ├── test_booking.py
+│   ├── test_coverage_table.py
+│   ├── test_delivery.py
 │   ├── test_install.py
 │   └── test_privacy.py
 ├── tools/
@@ -227,10 +342,12 @@ software-delivery-playbook/
 │       ├── lookup.py
 │       ├── notes.py
 │       ├── patterns.py
+│       ├── practices.py
 │       ├── README.md
 │       ├── rollout.mjs
 │       ├── signals.py
 │       ├── test_insights.py
+│       ├── test_practices.py
 │       └── workflows.py
 ├── .gitattributes
 ├── .gitignore
@@ -248,6 +365,8 @@ software-delivery-playbook/
 
 | 需求示例 | 技能 | 验收重点 |
 |---|---|---|
+| 只有一个想法，值得投入吗 | [idea-validation](skills/idea-validation/SKILL.md) | 真实问题、试验、成本与停止条件 |
+| 把想法写成首版 PRD 和验收标准 | [product-specification](skills/product-specification/SKILL.md) | 需求、边界、流程和可执行反例 |
 | 从零做一个应用，或继续完成上线 | [product-delivery](skills/product-delivery/SKILL.md) | 明确起点和交付终点，按风险补齐阶段 |
 | 这个框架或开源方案合适吗 | [open-source-fit](skills/open-source-fit/SKILL.md) | 真实源码、版本、许可、成本和试验 |
 | 按这个原型或 Block 实现 | [interface-change-review](skills/interface-change-review/SKILL.md) | 来源、交互、动效、截图与双端 |
@@ -256,11 +375,15 @@ software-delivery-playbook/
 | 按真实场景做上线前回归 | [quality-verification](skills/quality-verification/SKILL.md) | 功能、性能、稳定性和测试有效性 |
 | 把功能分支合进开发分支 | [branch-integration-check](skills/branch-integration-check/SKILL.md) | 来源、接收方、冲突及保留项 |
 | 提交推送并确认本次 CI | [git-publish-checked](skills/git-publish-checked/SKILL.md) | 文件筛选、远端 SHA 与实际运行 |
+| 检查上线前的数据、权限和第三方依赖 | [security-readiness](skills/security-readiness/SKILL.md) | 角色隔离、隐私、分发、费用与恢复 |
 | 给我一份能装的正式包 | [package-delivery](skills/package-delivery/SKILL.md) | 真实归档、签名和独立使用 |
 | 发布并检查用户能否访问 | [release-and-verify](skills/release-and-verify/SKILL.md) | 实际版本、业务验收和恢复 |
+| 上线后用户在哪步放弃了，下一版怎么做 | [product-operations](skills/product-operations/SKILL.md) | 版本、分母、成本、留存、可撤回实验 |
 | 按这周完成的工作写周报 | [codex-daily-report](skills/codex-daily-report/SKILL.md) | 日期、去重、证据与草稿边界 |
 
-## 六张工作流全图
+## 七张工作流全图
+
+前六张保留原始图源。新增的[第七张](#flow-7)展示当前 16 阶段和交付终点。旧版编号与新版对照见[阶段表](docs/stages.md)。
 
 <a id="flow-1"></a>
 
@@ -268,7 +391,7 @@ software-delivery-playbook/
 
 从用户任务和版本边界出发，经过技术规划、设计、工程初始化、功能开发、审查、测试、交付准备、基础设施、发布、运营和迭代。**先确定这次要交到哪里**。只要预览就停在预览，故障修复从取证开始。
 
-[十二阶段执行表](skills/product-delivery/SKILL.md) · [产品规划](skills/product-delivery/references/product-planning.md) · [架构与契约](skills/product-delivery/references/architecture.md) · [交付核对表](skills/product-delivery/references/delivery-checklist.md)
+[十六阶段执行表](docs/stages.md) · [总流程技能](skills/product-delivery/SKILL.md) · [产品规划](skills/product-delivery/references/product-planning.md) · [架构与契约](skills/product-delivery/references/architecture.md) · [交付核对表](skills/product-delivery/references/delivery-checklist.md)
 
 [放大查看 SVG](docs/diagrams/01-lifecycle.svg) · [编辑 Mermaid](docs/diagrams/01-lifecycle.mmd) · [回到导航](#map)
 
@@ -707,6 +830,83 @@ flowchart TB
     class H,I loop
 ```
 <!-- end:06-learning -->
+
+</details>
+
+<a id="flow-7"></a>
+
+### 07　Vibe Coding 从想法到真实上线
+
+从一次可证伪的需求开始。将需求、代码、测试、交付包和实际运行版本连起来，遇到失败回到可复现的输入。16 贯穿全程，记录最新决定、版本和不能重复的操作。只有实际达到的交付终点可以写进结果。
+
+[新建与接续](docs/delivery.md) · [首个核心页](templates/project/docs/design/CORE_PAGE.md) · [任务表](templates/project/docs/context/TASKS.md) · [审查](skills/product-delivery/references/independent-review.md) · [运营](skills/product-operations/SKILL.md)
+
+[放大查看 SVG](docs/diagrams/07-vibe-delivery.svg) · [编辑 Mermaid](docs/diagrams/07-vibe-delivery.mmd) · [回到导航](#map)
+
+![从一个想法到正式上线的 16 阶段](docs/diagrams/07-vibe-delivery.svg)
+
+<details>
+<summary>展开 GitHub 原生 Mermaid 图</summary>
+
+<!-- begin:07-vibe-delivery -->
+```mermaid
+flowchart TB
+    GOAL(["一句业务需求 · 交付终点与授权"])
+    AI["16 全程接续<br/>版本 · 任务 · 证据 · 禁止重复的动作"]
+    IDEA["01 验证想法<br/>现有做法 · 最小试验 · 停止条件"]
+    SPEC["02 产品定义<br/>首版范围 · 需求编号 · 失败断言"]
+    STACK["03 技术选型<br/>复用 · 门槛 · 真实样本"]
+    UX["04 交互设计<br/>首个核心页 · 状态 · 组件来源"]
+    ARCH["05 系统架构<br/>数据契约 · 权限 · 事务"]
+    INIT["06 工程初始化<br/>项目规则 · 目录 · 干净环境启动"]
+    DEV["07 功能实现<br/>模块化 · 保存后回读 · 取消"]
+    REVIEW["08 审查<br/>基线 · 反例 · 修复与复查"]
+    TEST["09 测试验收<br/>回归 · 压力 · 弱网 · 实际回执"]
+    SAFE["10 安全隐私<br/>隔离 · 留存 · 依赖与许可"]
+    READY{"关键证据<br/>是否齐全"}
+    FIX["复现首个失败<br/>修复同类问题 · 重跑"]
+    PREVIEW(["预览交付 · 标明模拟范围"])
+    PACK["11 打包<br/>版本摘要 · 独立安装"]
+    ZIP(["独立交付包"])
+    INFRA["12 基础设施<br/>托管 · 域名 · 备份与恢复"]
+    WAIT(["待发布 · 保留已验产物"])
+    PROD["13 正式发布<br/>提交 · 流水线 · 运行版本"]
+    VERIFY{"用户路径<br/>验证通过"}
+    RESTORE["停扩散 · 恢复原版<br/>复查期间新写入"]
+    LIVE(["上线确认 · 真实入口与结果"])
+    OPS["14 运营复盘<br/>成功率 · 成本 · 反馈"]
+    ITERATE["15 迭代<br/>决定下一版 · 增加回归"]
+
+    GOAL --> AI --> IDEA --> SPEC --> STACK
+    STACK --> UX & ARCH
+    UX & ARCH --> INIT --> DEV --> REVIEW
+    REVIEW --> TEST & SAFE
+    TEST & SAFE --> READY
+    READY -->|否| FIX --> DEV
+    READY -->|仅预览| PREVIEW
+    READY -->|需要产物| PACK
+    PACK -->|交付文件| ZIP
+    PACK -->|准备上线| INFRA
+    INFRA -->|未获发布授权| WAIT
+    INFRA -->|目标和授权齐全| PROD --> VERIFY
+    VERIFY -->|失败| RESTORE --> FIX
+    VERIFY -->|通过| LIVE --> OPS --> ITERATE
+    ITERATE -.->|影响范围变化| SPEC
+
+    classDef ink fill:#17365d,color:#fff,stroke:#17365d
+    classDef scope fill:#e6efff,stroke:#5685d6,color:#173d77
+    classDef work fill:#eee8ff,stroke:#8863d8,color:#472785
+    classDef evidence fill:#fff3d6,stroke:#d6a23c,color:#81540a
+    classDef result fill:#def6eb,stroke:#37a77b,color:#125d43
+    classDef stop fill:#ffe5e5,stroke:#df6060,color:#972727
+    class GOAL,AI ink
+    class IDEA,SPEC,STACK,UX,ARCH,OPS,ITERATE scope
+    class INIT,DEV,REVIEW,PACK,INFRA,PROD work
+    class TEST,SAFE,READY,VERIFY,WAIT evidence
+    class PREVIEW,ZIP,LIVE result
+    class FIX,RESTORE stop
+```
+<!-- end:07-vibe-delivery -->
 
 </details>
 

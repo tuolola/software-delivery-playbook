@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>澄土工坊 · 周末手捏陶</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wordmark"><span class="tile" aria-hidden="true">土</span>澄土工坊</div>
+    <span class="caption">CHENGTU &nbsp;/&nbsp; CERAMICS</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="workshop">
+      <figure aria-hidden="true">
+        <div class="sun"></div><div class="horizon"></div>
+        <div class="vase"><i></i></div><div class="pitcher"></div>
+        <div class="bowl"><i></i></div>
+        <figcaption>STUDIO SERIES &nbsp; Nº 01</figcaption>
+      </figure>
+      <div class="copy">
+        <p class="eyebrow">WEEKEND WORKSHOP</p>
+        <h1 id="workshop">周末手捏陶</h1>
+        <p>从一团陶土开始，亲手捏一只小碗。<br>两小时小班体验，零基础也能参加。</p>
+      </div>
+    </section>
+    <section class="booking" aria-labelledby="heading">
+      <p class="eyebrow">RESERVATION</p>
+      <h2 id="heading" tabindex="-1">选择体验时段</h2>
+      <p class="muted">本周末 &nbsp;·&nbsp; 北京时间 &nbsp;·&nbsp; 每个会话 1 个名额</p>
+      <form id="choose">
+        <fieldset id="options">
+          <legend class="sr">选择一个可预约时段</legend>
+          <div id="slots"></div>
+        </fieldset>
+        <button type="submit" disabled>确认预约</button>
+      </form>
+      <div id="receipt" hidden>
+        <div class="ticket"><p id="chosen"></p><span>已为你保留 1 个名额</span></div>
+        <button type="button" class="secondary" id="cancel">取消这次预约</button>
+      </div>
+      <p id="message" role="status" aria-live="polite">正在核对余位…</p>
+      <button type="button" id="retry" class="secondary" hidden>重新查询预约</button>
+      <p class="notice">仅供本地演练，限当前浏览器会话查询，无实际订单。</p>
+      <noscript>需要启用 JavaScript 才能查询和预约。</noscript>
+    </section>
+  </main>
+  <footer><span>澄土工坊 &nbsp; / &nbsp; 周末体验</span><span>LOCAL DEMO</span></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+interface:
+  display_name: "上线安全验收"
+  short_description: "核查自有产品的权限、数据隔离、隐私、费用上限和上线证据"
+  default_prompt: "请使用 $security-readiness 只审查当前预发版本的上线安全证据，列出必须解决的缺口。"
+
+policy:
+  allow_implicit_invocation: true

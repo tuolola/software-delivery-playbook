@@ -1,0 +1,7 @@
+interface:
+  display_name: "产品运营与复盘"
+  short_description: "定义首次成功、留存与转化口径，核对反馈、成本和迭代优先级"
+  default_prompt: "请使用 $product-operations 根据现有匿名事件分析首周预约转化，列出一个优先实验。"
+
+policy:
+  allow_implicit_invocation: true

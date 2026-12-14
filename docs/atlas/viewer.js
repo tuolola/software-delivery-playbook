@@ -10,7 +10,8 @@ const topics = [
   ['沿每个关键风险选测试。区分模拟和真实环境，并核验断言能否发现故障。', 'quality-verification/SKILL.md'],
   ['按交付物分流。推送前检查自动发布，发布后从真实入口核对版本和用户任务。', 'release-and-verify/SKILL.md'],
   ['确认新旧协议的权威来源、存量用户和数据。保留回退点，再清理已退出的实现。', 'product-delivery/references/change-impact.md'],
-  ['保留本地证据与反例。把长期规则、可复用步骤、项目事实和一次性要求分开处理。', '../docs/learning.md']
+  ['保留本地证据与反例。把长期规则、可复用步骤、项目事实和一次性要求分开处理。', '../docs/learning.md'],
+  ['看清本轮交到哪里。缺证据先验证，正式发布后从真实入口核对业务，再决定下一版。', '../docs/stages.md']
 ]
 let scale = 1
 let mode = 'width'
@@ -38,7 +39,7 @@ function zoom(target, reset = false) {
   area.scrollTop = reset ? 0 : y * picture.clientHeight - availableHeight / 2
 }
 
-/** 仅加载六个本地文件，地址栏锚点可直达相应图表。 */
+/** 仅加载清单中的本地图表，地址栏锚点可直达相应图表。 */
 function show() {
   const index = Math.max(0, tabs.findIndex(tab => tab.dataset.chart === location.hash.slice(1)))
   const current = tabs[index]
@@ -48,7 +49,7 @@ function show() {
   byId('title').textContent = title
   byId('hint').textContent = topics[index][0]
   byId('skill').href = '../../skills/' + topics[index][1]
-  byId('number').textContent = '0' + (index + 1) + ' / 06'
+  byId('number').textContent = '0' + (index + 1) + ' / ' + String(tabs.length).padStart(2, '0')
   byId('source').href = base + '.svg'
   byId('mermaid').href = base + '.mmd'
   picture.alt = title
@@ -66,7 +67,7 @@ window.addEventListener('hashchange', show)
 window.addEventListener('resize', () => { if (mode !== 'manual') zoom(mode) })
 document.addEventListener('keydown', event => {
   if (event.ctrlKey || event.altKey || event.metaKey) return
-  if (/^[1-6]$/.test(event.key)) tabs[Number(event.key) - 1].click()
+  if (/^[1-7]$/.test(event.key)) tabs[Number(event.key) - 1].click()
   if (event.key === '+' || event.key === '=') zoom(scale * 1.25)
   if (event.key === '-') zoom(scale / 1.25)
 })

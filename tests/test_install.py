@@ -41,7 +41,7 @@ class Installation(unittest.TestCase):
     def test_idempotent_complete_install(self):
         self.invoke("--apply")
         self.assertEqual(self.rules.read_bytes(), (ROOT / "global/AGENTS.md").read_bytes())
-        self.assertEqual(len(list(self.skills.glob("*/SKILL.md"))), 11)
+        self.assertEqual(len(list(self.skills.glob("*/SKILL.md"))), 15)
         for path in (ROOT / "skills").rglob("*"):
             if path.is_file() and path.suffix in {".md", ".yaml"}:
                 self.assertEqual(path.read_bytes(), (self.skills / path.relative_to(ROOT / "skills")).read_bytes())

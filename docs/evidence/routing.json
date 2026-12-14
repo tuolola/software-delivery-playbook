@@ -1,0 +1,9 @@
+{
+  "effect": 45,
+  "failures": [],
+  "model": "gpt-6.3-astra",
+  "route": 45,
+  "total": 45,
+  "descriptionPromptSHA256Prefix": "6647eeb185f9",
+  "scope": "shuffled synthetic routing, descriptions only, no tools"
+}

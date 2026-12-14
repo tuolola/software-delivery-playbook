@@ -1,0 +1,7 @@
+interface:
+  display_name: "产品定义与追踪"
+  short_description: "把目标拆成首版承诺、用户故事、接口和可执行的验收条件"
+  default_prompt: "请使用 $product-specification 将工作室预约整理成首版需求和验收清单，注明暂缓功能。"
+
+policy:
+  allow_implicit_invocation: true

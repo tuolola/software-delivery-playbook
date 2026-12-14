@@ -1,6 +1,6 @@
 ---
 name: product-delivery
-description: 从零开发网站、应用、平台或 SaaS，完成跨设计、实现、测试、交付的复杂需求，或接续完整项目时使用。按现状和用户授权选择起点及终点。单个按钮修改、独立故障、概念咨询和只读评审无需启动全流程。
+description: 从零开发网站、应用、平台或 SaaS，完成跨设计、实现、测试、交付的复杂需求，或接续完整项目时使用。按现状和用户授权选择起点及终点。续做既有交付的只读盘点仍可读取进度，只报告缺口。单个按钮修改、独立故障和概念咨询无需启动全流程。
 ---
 
 # 从需求到上线
@@ -18,20 +18,26 @@ description: 从零开发网站、应用、平台或 SaaS，完成跨设计、�
 
 按下表依次判断，读取当前所需的材料和已安装的专项技能。没有相应技能时按项目约定执行本行检查，缺失的关键证据要明确指出。业务前置依赖可提前评估，例如部署地区、支付接入、域名归属或原型授权。
 
-| 阶段 | 要做的判断与动作 | 离开本阶段的证据 |
+| 阶段 | 核心操作 | 离开本阶段的证据 |
 |---|---|---|
-| 01 产品规划 | 用[产品规划](references/product-planning.md)确定用户、痛点、替代方案、版本和成本 | 一条可验证的主路径、首版边界、失败条件 |
-| 02 技术规划 | 先复用，再用 `open-source-fit` 对比，按[架构](references/architecture.md)验证约束 | 选型理由、领域边界、数据与接口、最高风险试验 |
-| 03 产品设计 | 用 `interface-change-review` 区分概念图、模板、原型、指定 Block | 入口清单、交互状态、组件来源、对照基准 |
-| 04 工程初始化 | 按[工程起步](references/project-bootstrap.md)配置目录、环境、文档和检查 | 新环境可启动，首条路径可跑，模拟边界明确 |
-| 05 功能开发 | 按[工程规范](references/engineering-standards.md)逐条实现，契约变化交给 `parity-audit` | 用户动作贯通到真实结果，示例与下游同步 |
-| 06 质量审查 | 复查重复状态、模块依赖、未使用逻辑、注释和迁移 | 变更清单、删留依据及受影响范围 |
-| 07 测试验收 | 用 `quality-verification` 选择验证。失败交给 `diagnose-with-evidence` | 关键用例有结果、环境、证据，缺口单列 |
-| 08 交付准备 | 查[文档](references/documentation.md)和[商用准备](references/commercial-readiness.md)，用 `package-delivery` | 版本、授权、发布文件、独立使用记录 |
-| 09 基础设施 | 用 `release-and-verify` 比较托管、域名、DNS、存储、迁移和恢复 | 目标、成本、权限、备份和可恢复版本可核对 |
-| 10 正式发布 | 需要时用 `branch-integration-check` 和 `git-publish-checked`，按对应路径发布 | 远端版本、流水线、实际运行版本、核心路径结果 |
-| 11 产品运营 | 公开产品检查搜索收录条件、下载、帮助与反馈，商业产品核算用量 | 用户确实能找到并完成任务，运营指标有来源 |
-| 12 持续迭代 | 处理反馈、错误与成本变化，按需用 `codex-daily-report` 复盘 | 已验证状态、下一轮问题和有证据的候选规则 |
+| 01 验证想法 | 用 `idea-validation` 对照最近一次真实做法，决定最小试验 | 已知证据、假设、证伪和停止条件 |
+| 02 产品定义 | 用 `product-specification` 和[产品规划](references/product-planning.md)定首版 | 每项承诺有需求号、用例、禁止结果与明确排除项 |
+| 03 技术选型 | 用 `open-source-fit` 验证成熟实现和目标环境 | 风险最高的能力跑通，写清替代方案和代价 |
+| 04 交互设计 | 用 `interface-change-review` 验证首个核心页 | 有依据的设计稿、组件来源、交互状态、双端对照 |
+| 05 系统架构 | 按[架构](references/architecture.md)从入口追到持久化 | 数据、契约、权限、事务、失败恢复边界 |
+| 06 工程初始化 | 按[工程起步](references/project-bootstrap.md)核对目录、环境、构建顺序 | 干净环境可启动，最短行为经真实入口完成 |
+| 07 功能实现 | 按[工程规范](references/engineering-standards.md)逐条连通，协议变化用 `parity-audit` | 保存、回读、重试和取消有可见结果 |
+| 08 审查 | 按[审查规程](references/independent-review.md)从原始要求反推漏洞与遗漏 | 发现、反证、修复及复测，说明是否独立 |
+| 09 测试验收 | 用 `quality-verification`，失败交给 `diagnose-with-evidence` | 逐项记录通过、失败、待测和模拟范围 |
+| 10 安全隐私 | 用 `security-readiness` 评估权限、数据及[商用准备](references/commercial-readiness.md) | 每个关键风险有验证结果或明确阻塞 |
+| 11 打包 | 按[文档](references/documentation.md)核实公开入口，用 `package-delivery` | 实际交付文件、独立使用、版本摘要、许可 |
+| 12 基础设施 | 用 `release-and-verify` 选择托管、域名、数据和恢复 | 目标、预算、权限、备份和恢复点可核对 |
+| 13 正式发布 | 需要时用 `branch-integration-check`、`git-publish-checked` 和 `release-and-verify` | 远端提交、CI、运行版本、关键任务与观察结论 |
+| 14 运营复盘 | 用 `product-operations` 核对漏斗、体验、留存、成本和反馈 | 分母、版本、数据来源、下一项可验证假设 |
+| 15 迭代 | 做[影响分析](references/change-impact.md)，同类缺陷变回归 | 删除和迁移有依据，指标及历史行为重新核对 |
+| 16 接续与交接 | 全程按[执行与接续](references/execution-loop.md)维护最小状态，按需用 `codex-daily-report` | 恢复时能定位版本、最先缺失的证据和不可重复的动作 |
+
+16 贯穿全程。预览通常查 01–10，交付包加 11，发布准备加 12，正式上线还需 13。已有需求或无界面产品可以说明 01 或 04 的不适用原因。只修一个缺陷，从问题证据和受影响用例开始。
 
 ## 三个关键判断
 

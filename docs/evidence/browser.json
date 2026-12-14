@@ -1,0 +1,37 @@
+{
+  "version": "studio-1",
+  "browser": "Chromium 153.0.8010.12",
+  "desktopAndEmulatedWidths": [
+    [
+      "desktop",
+      1280,
+      900
+    ],
+    [
+      "tablet",
+      820,
+      980
+    ],
+    [
+      "mobile",
+      390,
+      844
+    ],
+    [
+      "narrow",
+      320,
+      720
+    ]
+  ],
+  "keyboardAt320": true,
+  "reloadPreserved": true,
+  "secondVisitorIsolated": true,
+  "cancelRestored": true,
+  "afterLoss": {
+    "serverReceivedWrites": 1,
+    "firstReadDropped": true,
+    "recoveredOriginal": true
+  },
+  "soldOutAll": "simulated response",
+  "errors": []
+}

@@ -18,6 +18,7 @@ class Item:
     source: Path
     destination: Path
     state: str
+    payload: bytes | None = None
 
 
 def check_path(path: Path) -> None:
@@ -118,7 +119,7 @@ def apply(items: list[Item]) -> None:
                 folder.mkdir()
                 directories.append(folder)
             check_path(target)
-            payload = item.source.read_bytes()
+            payload = item.source.read_bytes() if item.payload is None else item.payload
             with target.open("xb") as output:
                 created.append(target)
                 output.write(payload)

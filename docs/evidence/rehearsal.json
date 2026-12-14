@@ -1,0 +1,57 @@
+{
+  "environment": "loopback only",
+  "os": "Windows",
+  "python": "3.13.16",
+  "sqlite": "3.50.4",
+  "sha256": "72502099d0bee738967991e724588d4028fd70771722f0f5da1f1ce157c3deaa",
+  "files": 6,
+  "version": "studio-1",
+  "race": {
+    "visitors": 12,
+    "accepted": 1,
+    "full": 11,
+    "restored": 1
+  },
+  "load": [
+    {
+      "workers": 1,
+      "reads": 4,
+      "errors": 0,
+      "p95_ms": 15.23,
+      "rps": 205.5
+    },
+    {
+      "workers": 8,
+      "reads": 32,
+      "errors": 0,
+      "p95_ms": 16.27,
+      "rps": 808.1
+    },
+    {
+      "workers": 16,
+      "reads": 64,
+      "errors": 0,
+      "p95_ms": 17.65,
+      "rps": 1184.5
+    },
+    {
+      "workers": 1,
+      "reads": 4,
+      "errors": 0,
+      "p95_ms": 24.75,
+      "rps": 139.7
+    }
+  ],
+  "detected": "/style.css 预期 200 实际 404",
+  "rollback": {
+    "version": "studio-1",
+    "new_write_preserved": true,
+    "retry_unchanged": true,
+    "cancellation_verified": true
+  },
+  "scaffold": {
+    "initial_gaps": 19,
+    "after_race": 18,
+    "production_verified": false
+  }
+}

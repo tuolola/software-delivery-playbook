@@ -1,0 +1,7 @@
+interface:
+  display_name: "想法验证"
+  short_description: "把模糊想法转成可证伪的需求，比较现有替代方案并核算首版成本"
+  default_prompt: "请使用 $idea-validation 评估给小工作室做在线预约是否值得，先设计低成本验证，不开发。"
+
+policy:
+  allow_implicit_invocation: true

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import argparse
 import os
 import queue
 import shutil
@@ -13,6 +14,7 @@ import threading
 from pathlib import Path
 
 import install
+from delivery import new_project
 
 
 def list_skills(executable: str, home: Path, project: Path) -> list[dict]:
@@ -72,16 +74,22 @@ def list_skills(executable: str, home: Path, project: Path) -> list[dict]:
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--generated", action="store_true", help="核对生成器创建的全新无 Git 项目")
+    args = parser.parse_args()
     executable = shutil.which("codex.exe" if os.name == "nt" else "codex")
     if not executable:
         sys.exit("需要可执行的 Codex CLI。")
     with tempfile.TemporaryDirectory(prefix="playbook-discovery-") as directory:
         base = Path(directory).resolve()
         project = base / "project"
-        project.mkdir()
-        (project / ".git").mkdir()
-        plan = install.preview(install.args_for_install(["--project", str(project)]))
-        install.apply(plan)
+        if args.generated:
+            new_project(project, "booking", "预约演练", True, announce=lambda _: None)
+        else:
+            project.mkdir()
+            (project / ".git").mkdir()
+            plan = install.preview(install.args_for_install(["--project", str(project)]))
+            install.apply(plan)
         expected = {p.parent.name for p in install.SKILLS.glob("*/SKILL.md")}
         rows = list_skills(executable, base / "home", project)
         found = {row["name"] for row in rows
