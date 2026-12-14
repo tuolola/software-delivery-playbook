@@ -1,4 +1,4 @@
-"""Offline repository integrity checks. Pass --sync-readme to refresh generated blocks."""
+"""Offline repository integrity checks. Pass --sync-readme to refresh the file tree."""
 
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def block(text: str, key: str, body: str) -> str:
     return before + begin + "\n" + body + "\n" + end + after.split(end)[1]
 
 
-def check_diagrams(text: str) -> str:
+def check_diagrams(text: str) -> None:
     diagrams = sorted(DIAGRAMS.glob("*.mmd"))
     verify(len(diagrams) == 7, "需要七份 Mermaid 源文件")
     verify({p.stem for p in diagrams} == {p.stem for p in DIAGRAMS.glob("*.svg")}, "SVG 源文件不匹配")
@@ -83,10 +83,8 @@ def check_diagrams(text: str) -> str:
         key = file.stem
         verify(source.startswith("flowchart "), f"{key} 流程图类型错误")
         verify(f'data-chart="{key}"' in atlas, f"{key} 未加入图集")
-        verify(f"](docs/diagrams/{key}.mmd)" in text, f"{key} 缺少源文件入口")
-        verify(re.search(r"!\[[^\]]+\]\(docs/diagrams/" + re.escape(key) + r"\.svg\)", text),
-               f"{key} 未嵌入 README")
-        text = block(text, key, "```mermaid\n" + source.rstrip() + "\n```")
+        pattern = r"^!\[[^\]]+\]\(docs/diagrams/" + re.escape(key) + r"\.svg\)$"
+        verify(len(re.findall(pattern, text, re.M)) == 1, f"{key} 应在 README 直接展示一次")
         svg = ET.parse(file.with_suffix(".svg")).getroot()
         verify(svg.get("data-source-sha256") == hashlib.sha256(source.encode()).hexdigest(),
                f"{key} 源文件变更后需重绘 SVG")
@@ -97,7 +95,6 @@ def check_diagrams(text: str) -> str:
             for attr in node.attrib:
                 verify(not attr.lower().startswith("on") and not attr.endswith("href"),
                        f"{key} 存在外部引用或事件")
-    return text
 
 
 def check_skills(text: str) -> int:
@@ -157,12 +154,12 @@ def main():
     args = opts.parse_args()
     tree, files = inventory(ROOT)
     text = read(README)
-    updated = check_diagrams(text)
-    updated = block(updated, "tree", "```text\nsoftware-delivery-playbook/\n" + "\n".join(tree) + "\n```")
+    check_diagrams(text)
+    updated = block(text, "tree", "```text\nsoftware-delivery-playbook/\n" + "\n".join(tree) + "\n```")
     if args.sync_readme and updated != text:
         README.write_text(updated, encoding="utf8", newline="\n")
         text = updated
-    verify(updated == text, "README 目录或图源过期，请运行 python scripts/check.py --sync-readme")
+    verify(updated == text, "README 目录过期，请运行 python scripts/check.py --sync-readme")
     samples = check_skills(text)
     check_booking()
     links = check_files(files)

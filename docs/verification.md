@@ -52,4 +52,4 @@ python -B scripts/check.py
 
 只重绘一张图时可用 `node scripts/render-diagrams.cjs 07-vibe-delivery`。在同一环境执行 `node scripts/test-browser.cjs` 可用临时数据库和 Chromium 复测预约、键盘、四档宽度、两个会话和回执丢失。`PYTHON` 可指定解释器。需要留图时设置 `BOOKING_SHOTS` 到独立目录，程序会写入四张同名截图和 `browser.json`，先确认不会覆盖需保留的素材。核对后按需更新受版本管理的证据。切勿为让检查变绿而自动接受不同的基线。
 
-导出程序在本地渲染，阻止外部页面请求。校验使用源文件摘要检查 SVG 版本，并比对 README 内嵌 Mermaid 与目录树。新增或移除文件后只需重建 README 的自动区块。发布前打开[离线图集](atlas/index.html)逐张复核中文、分支、缩放和窄屏。GitHub 文件页显示 HTML 源码，请先下载完整目录再在本机打开图集。
+导出程序在本地渲染，阻止外部页面请求。校验使用源文件摘要核对 SVG 版本，确认每张图在 README 中直接展示一次。新增或移除文件后，用 `--sync-readme` 刷新完整目录树。发布前打开[离线图集](atlas/index.html)逐张复核中文、分支、缩放和窄屏。GitHub 文件页显示 HTML 源码，请先下载完整目录再在本机打开图集。
