@@ -13,7 +13,8 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from check_examples import check_booking, check_shot
+from check_examples import check_booking, check_guided, check_shot
+from install import GUIDES
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
@@ -75,7 +76,7 @@ def block(text: str, key: str, body: str) -> str:
 
 def check_diagrams(text: str) -> None:
     diagrams = sorted(DIAGRAMS.glob("*.mmd"))
-    verify(len(diagrams) == 7, "需要七份 Mermaid 源文件")
+    verify(len(diagrams) == 8, "需要八份 Mermaid 源文件")
     verify({p.stem for p in diagrams} == {p.stem for p in DIAGRAMS.glob("*.svg")}, "SVG 源文件不匹配")
     atlas = read(ROOT / "docs/atlas/index.html")
     for file in diagrams:
@@ -95,6 +96,25 @@ def check_diagrams(text: str) -> None:
             for attr in node.attrib:
                 verify(not attr.lower().startswith("on") and not attr.endswith("href"),
                        f"{key} 存在外部引用或事件")
+
+
+def check_entry(text: str) -> None:
+    entry = read(ROOT / "START_HERE.md")
+    orchestration = read(SKILLS / "product-delivery/SKILL.md")
+    base = "https://github.com/tuolola/software-delivery-playbook/blob/main/"
+    verify(base + "START_HERE.md" in text and "(START_HERE.md)" in text, "README 缺少可复制入口")
+    for file in (ROOT / "AGENTS.md", ROOT / "global/AGENTS.md", ROOT / "templates/project/AGENTS.md"):
+        verify("START_HERE.md" in read(file), f"{file.name} 缺少统一入口")
+    verify("START_HERE.md" in orchestration, "总流程技能缺少统一入口")
+    verify({str(p.relative_to(ROOT).as_posix()) for p in (ROOT / "workflows").glob("*.md")}
+           == set(GUIDES[1:]) and len(GUIDES) == 6, "工作流与安装清单不一致")
+    for rel in GUIDES[1:]:
+        verify(f"({rel})" in entry and f"({rel})" in text and Path(rel).name in orchestration,
+               f"交付工作流未连通 {rel}")
+    for link in LINK.findall(entry):
+        if link.startswith(base):
+            verify((ROOT / link[len(base):]).is_file(), "统一入口的远端文件不存在 " + link)
+    verify(text.count("<details>") == 1 and "```mermaid" not in text, "README 只折叠文件树，图表直接展示")
 
 
 def check_skills(text: str) -> int:
@@ -160,12 +180,14 @@ def main():
         README.write_text(updated, encoding="utf8", newline="\n")
         text = updated
     verify(updated == text, "README 目录过期，请运行 python scripts/check.py --sync-readme")
+    check_entry(text)
     samples = check_skills(text)
     check_booking()
+    check_guided()
     links = check_files(files)
     if PROBLEMS:
         sys.exit("\n".join(dict.fromkeys(PROBLEMS)))
-    print(f"通过。{len(files)} 个文件，7 张图，15 个技能，{links} 处本地链接，{samples} 项行为样例结构。")
+    print(f"通过。{len(files)} 个文件，8 张图，15 个技能，{links} 处本地链接，{samples} 项行为样例结构。")
 
 
 if __name__ == "__main__":

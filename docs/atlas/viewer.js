@@ -11,7 +11,8 @@ const topics = [
   ['按交付物分流。推送前检查自动发布，发布后从真实入口核对版本和用户任务。', 'release-and-verify/SKILL.md'],
   ['确认新旧协议的权威来源、存量用户和数据。保留回退点，再清理已退出的实现。', 'product-delivery/references/change-impact.md'],
   ['保留本地证据与反例。把长期规则、可复用步骤、项目事实和一次性要求分开处理。', '../docs/learning.md'],
-  ['看清本轮交到哪里。缺证据先验证，正式发布后从真实入口核对业务，再决定下一版。', '../docs/stages.md']
+  ['看清本轮交到哪里。缺证据先验证，正式发布后从真实入口核对业务，再决定下一版。', '../docs/stages.md'],
+  ['从链接和需求进入。读规则、问关键问题、实测与修复。中断后先对账，再做仍缺的部分。', '../START_HERE.md']
 ]
 let scale = 1
 let mode = 'width'
@@ -67,7 +68,7 @@ window.addEventListener('hashchange', show)
 window.addEventListener('resize', () => { if (mode !== 'manual') zoom(mode) })
 document.addEventListener('keydown', event => {
   if (event.ctrlKey || event.altKey || event.metaKey) return
-  if (/^[1-7]$/.test(event.key)) tabs[Number(event.key) - 1].click()
+  if (/^[1-8]$/.test(event.key)) tabs[Number(event.key) - 1].click()
   if (event.key === '+' || event.key === '=') zoom(scale * 1.25)
   if (event.key === '-') zoom(scale / 1.25)
 })

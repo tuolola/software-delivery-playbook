@@ -1,0 +1,46 @@
+{
+  "assessment": [
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "16"
+  ],
+  "assessment_sha256": "a03578cff01e6b78c7c6c121e5340114a3d0bfc185b0dfd132e0d4d2a6547b40",
+  "executed": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08"
+  ],
+  "next_state": "review",
+  "other_gaps": {
+    "live": [
+      "11",
+      "12",
+      "13"
+    ],
+    "package": [
+      "11"
+    ]
+  },
+  "phase": "preview",
+  "production_verified": false,
+  "repeat_read_unchanged": true,
+  "scope": "local",
+  "skipped_with_reason": [
+    "01"
+  ],
+  "snapshot": "b157d060d0342d76705ed67e2dd3d2501c5bd7889b90a5df74d570da52a57ca9",
+  "strict_gaps": 0,
+  "version": "studio-1"
+}

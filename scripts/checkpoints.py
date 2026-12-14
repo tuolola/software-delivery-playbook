@@ -76,6 +76,7 @@ def load_plan(base):
             need(isinstance(case, dict) and re.fullmatch("A[0-9]{2,}", str(case.get("id")))
                  and case["id"] not in cases, "用例编号错误或重复")
             need(isinstance(case.get("assertion"), str), "用例必须有 assertion 字段")
+            need(case.get("method", "test") in ("test", "review"), "用例 method 仅可为 test 或 review")
             cases[case["id"]] = (req["id"], case["assertion"].strip())
     return plan, cases
 
@@ -152,7 +153,8 @@ def write_receipt(base, row):
     return target
 
 
-def audit(base, phase):
+def inspect_evidence(base, phase):
+    """Return the latest state per goal, retaining weak evidence for the stricter review."""
     plan, cases = load_plan(base)
     digest = snapshot(base, plan)
     folder = base / CONTEXT / "receipts"
@@ -171,19 +173,18 @@ def audit(base, phase):
             latest[code] = row
     goals = {k: title for k, title in STAGES.items() if int(k) <= PHASES[phase] or k == "16"}
     goals.update({key: req + " " + assertion for key, (req, assertion) in cases.items()})
-    issues = []
-    if not plan["source"]:
-        issues.append("未指定源码路径")
+    entries = {}
     for code, label in goals.items():
         row = latest.get(code)
+        status = "stale"
         if code in cases and not cases[code][1]:
-            reason = "验收断言为空"
+            status, reason = "blank", "验收断言为空"
         elif not row:
-            reason = "无证据"
+            status, reason = "missing", "无证据"
         elif row["version"] != plan["version"] or row.get("snapshot") != digest:
             reason = "版本、计划或源码已变"
         elif row["result"] not in {"pass", "skip"}:
-            reason = row["result"] + " " + row["note"]
+            status, reason = row["result"], row["result"] + " " + row["note"]
         elif row["result"] == "skip" and code not in ("01", "04"):
             reason = "不允许跳过"
         elif code in ("13", "14") and (row["environment"] != "production" or plan["profile"] == "booking"):
@@ -191,9 +192,23 @@ def audit(base, phase):
         else:
             try:
                 if proof_digest(base, row["proof"]) == row.get("digest"):
-                    continue
-                reason = "证据文件内容已变"
+                    status, reason = row["result"], ""
+                else:
+                    reason = "证据文件内容已变"
             except (ValueError, OSError) as error:
                 reason = str(error)
-        issues.append(f"{code} {label}　{reason}")
-    return plan["version"], len(goals), issues
+        entries[code] = dict(label=label, status=status, reason=reason, receipt=row)
+    return plan, digest, entries
+
+
+def summarize(plan, entries):
+    issues = [] if plan["source"] else ["未指定源码路径"]
+    for code, item in entries.items():
+        if item["reason"]:
+            issues.append(f"{code} {item['label']}　{item['reason']}")
+    return plan["version"], len(entries), issues
+
+
+def audit(base, phase):
+    plan, _, entries = inspect_evidence(base, phase)
+    return summarize(plan, entries)

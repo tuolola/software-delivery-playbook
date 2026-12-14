@@ -1,12 +1,28 @@
 # 软件交付手册 · Software Delivery Playbook
 
-**从一句想法，到用户真正能完成任务。** 这套手册把产品验证、设计、开发、测试、发布、恢复和运营拆成 [16 个阶段](docs/stages.md)、[15 个 Codex Skills](#skills) 和 [7 张流程图](#map)。你可以只读手册，也可以在一个项目里让 Codex 按需使用这些规则。
+**只要说清楚想做什么。** 在能读仓库、编辑文件和运行测试的 AI 里打开自己的项目文件夹。第一次做产品，选一个空文件夹即可。复制下面这段，把最后一句换成你的想法。
+
+```text
+请先读取 https://github.com/tuolola/software-delivery-playbook/blob/main/START_HERE.md 并按里面的规范执行到本版完成。帮我做一个画室预约页，满员不能再约，先让我在电脑和手机上试用。
+```
+
+按这套流程，AI 先查项目，问清会改变结果的业务问题，然后实现、实测、修复并给你试用步骤。已有明确答案时直接做。只想听建议就说“先只说不改”。下次在同一个项目说“继续上一版，先核对已完成的工作”。购买、公开和生产变更按本轮授权执行。
+
+**打不开链接时**，从 [GitHub 下载完整 ZIP](https://github.com/tuolola/software-delivery-playbook/archive/refs/heads/main.zip)，解压后把手册文件夹交给 AI，指定从 [START_HERE.md](START_HERE.md) 开始。普通聊天窗口只能完成它有权限做的部分。手册不会在会话关闭后自行运行。
+
+**给 AI**　收到仓库链接和产品需求时，从 [START_HERE.md](START_HERE.md) 开始，使用用户自己的目标和产品目录。画室预约只是示例。
+
+[AI 统一入口](START_HERE.md) · [如何引导需求](workflows/discovery.md) · [怎样持续执行](workflows/execution.md) · [如何自验](workflows/verification.md) · [失败后怎么修](workflows/recovery.md) · [断点接续](workflows/handoff.md)
+
+## 想了解细节
+
+V3 涵盖 [16 个阶段](docs/stages.md)、[15 个 Codex Skills](#skills) 和 [8 张流程图](#map)。只想交给 AI 执行，读完上面就够了。
 
 | 现在要做什么 | 直接从这里开始 |
 |---|---|
 | 只有一个 idea | [判断值不值得做](skills/idea-validation/SKILL.md) → [定首版与验收](skills/product-specification/SKILL.md) → [选技术栈](skills/open-source-fit/references/stack-profiles.md) |
-| 想给 Codex 一句话就开始 | [新建项目、记录证据、断点接续](docs/delivery.md) · [接入已有项目](docs/installation.md) |
-| 想先看完整例子 | [可运行的预约应用](examples/booking/README.md) · [八条实测记录](docs/evidence/booking.csv) · [并发、故障与回退](docs/evidence/rehearsal.json) |
+| 想把这套做法固定到项目 | [新建项目、记录证据、断点接续](docs/delivery.md) · [接入已有项目](docs/installation.md) |
+| 想先看完整例子 | [一句话到可试用的完整例子](docs/evidence/guided-review.md) · [可运行的预约应用](examples/booking/README.md) · [八条实测记录](docs/evidence/booking.csv) · [并发、故障与回退](docs/evidence/rehearsal.json) |
 | 要从本地预览做到正式上线 | [16 阶段执行表](docs/stages.md) · [发布分流](#flow-4) · [恢复手册](skills/release-and-verify/references/rollback.md) |
 | 想看个人经验如何变成规范 | [真实场景与反例](docs/field-notes.md) · [检索和二次蒸馏](tools/insights/README.md) · [万 Star 参考与标准](docs/sources.md) |
 
@@ -23,12 +39,13 @@
 | [05　升级与迭代](#flow-5) | 旧代码何时清理，如何保护存量用户、迁移和回退？ |
 | [06　知识蒸馏](#flow-6) | 如何从会话证据提炼个人规范、项目决策与技能？ |
 | [07　Vibe Coding 从想法到上线](#flow-7) | 如何按 16 个阶段决定下一步，在预览、交付、待发布和上线之间判断？ |
+| [08　AI 如何接手与验收](#flow-8) | 如何从一句话开始，主动查阅、补问、实施、修复和接续？ |
 
-下载完整目录后，在浏览器打开 [docs/atlas/index.html](docs/atlas/index.html) 可离线缩放、拖动，按数字 1–7 切图。GitHub 页面可直接阅读下方七张流程图。
+下载完整目录后，在浏览器打开 [docs/atlas/index.html](docs/atlas/index.html) 可离线缩放、拖动，按数字 1–8 切图。GitHub 页面可直接阅读下方八张流程图。
 
 <a id="start"></a>
 
-## 快速使用
+## 快速使用 · 可选的本地工具
 
 **先跑一个完整例子。** 下载仓库后在根目录使用 Python 3.11 或更新版本。第一条启动本地预约应用，按提示打开地址，Ctrl+C 停止。第二条在独立临时目录验证打包、12 人争一位、故障检测和保留新数据的回退。只用标准库，不需要 Codex 登录。
 
@@ -71,7 +88,10 @@ python scripts/install.py --project ../my-project --apply
 
 ```text
 software-delivery-playbook/
-├── README.md                        使用入口与七张流程图
+├── README.md                        新手入口与八张流程图
+├── START_HERE.md                    给 AI 的统一入口
+├── AGENTS.md                        区分使用手册和维护手册
+├── workflows/                       需求、执行、验收、恢复与接续
 ├── global/
 │   └── AGENTS.md                    个人开发规范与技能选择
 ├── skills/                          1 个总流程和 14 个专项技能
@@ -123,7 +143,9 @@ software-delivery-playbook/
 │   │   ├── 06-learning.mmd
 │   │   ├── 06-learning.svg
 │   │   ├── 07-vibe-delivery.mmd
-│   │   └── 07-vibe-delivery.svg
+│   │   ├── 07-vibe-delivery.svg
+│   │   ├── 08-guided-delivery.mmd
+│   │   └── 08-guided-delivery.svg
 │   ├── evidence/
 │   │   ├── booking-confirmed.png
 │   │   ├── booking-desktop.png
@@ -131,7 +153,10 @@ software-delivery-playbook/
 │   │   ├── booking-narrow.png
 │   │   ├── booking.csv
 │   │   ├── browser.json
+│   │   ├── guided-review.md
+│   │   ├── guided.json
 │   │   ├── http-tests.txt
+│   │   ├── preview.json
 │   │   ├── rehearsal.json
 │   │   └── routing.json
 │   ├── delivery.md
@@ -162,12 +187,16 @@ software-delivery-playbook/
 │   ├── coverage_table.py
 │   ├── delivery.py
 │   ├── eval_routing.py
+│   ├── guidance.py
 │   ├── install.py
 │   ├── profiles.py
 │   ├── rehearse.py
+│   ├── rehearse_guided.py
 │   ├── render-diagrams.cjs
 │   ├── studio_lab.py
-│   └── test-browser.cjs
+│   ├── test-browser.cjs
+│   ├── unittest_report.py
+│   └── verification.py
 ├── skills/
 │   ├── branch-integration-check/
 │   │   ├── agents/
@@ -328,6 +357,7 @@ software-delivery-playbook/
 │   ├── test_booking.py
 │   ├── test_coverage_table.py
 │   ├── test_delivery.py
+│   ├── test_guidance.py
 │   ├── test_install.py
 │   └── test_privacy.py
 ├── tools/
@@ -349,9 +379,17 @@ software-delivery-playbook/
 │       ├── test_insights.py
 │       ├── test_practices.py
 │       └── workflows.py
+├── workflows/
+│   ├── discovery.md
+│   ├── execution.md
+│   ├── handoff.md
+│   ├── recovery.md
+│   └── verification.md
 ├── .gitattributes
 ├── .gitignore
-└── README.md
+├── AGENTS.md
+├── README.md
+└── START_HERE.md
 ```
 <!-- end:tree -->
 
@@ -381,9 +419,9 @@ software-delivery-playbook/
 | 上线后用户在哪步放弃了，下一版怎么做 | [product-operations](skills/product-operations/SKILL.md) | 版本、分母、成本、留存、可撤回实验 |
 | 按这周完成的工作写周报 | [codex-daily-report](skills/codex-daily-report/SKILL.md) | 日期、去重、证据与草稿边界 |
 
-## 七张工作流全图
+## 八张工作流全图
 
-前六张保留原始图源。新增的[第七张](#flow-7)展示当前 16 阶段和交付终点。旧版编号与新版对照见[阶段表](docs/stages.md)。
+前六张保留原始图源。[第七张](#flow-7)展示 16 阶段和交付终点，[第八张](#flow-8)演示 AI 如何主动推进。旧版编号与新版对照见[阶段表](docs/stages.md)。
 
 <a id="flow-1"></a>
 
@@ -473,6 +511,16 @@ software-delivery-playbook/
 [新建与接续](docs/delivery.md) · [首个核心页](templates/project/docs/design/CORE_PAGE.md) · [任务表](templates/project/docs/context/TASKS.md) · [审查](skills/product-delivery/references/independent-review.md) · [运营](skills/product-operations/SKILL.md)
 
 ![从一个想法到正式上线的 16 阶段](docs/diagrams/07-vibe-delivery.svg)
+
+<a id="flow-8"></a>
+
+### 08　AI 如何从一句需求接手、执行和验收
+
+先核对目标项目，再决定从哪里开始。已有订单或部署回执时先查结果。测试失败要修复并重跑，有一项受阻时继续其他任务。最后按实测结果说明现在能用到哪一步。
+
+[统一入口](START_HERE.md) · [自动化验收与人工复核](docs/delivery.md) · [新项目与老项目实测](docs/verification.md) · [本机预览逐项复核](docs/evidence/guided-review.md)
+
+![AI 主动阅读、引导需求、持续执行、自我验收和断点接续](docs/diagrams/08-guided-delivery.svg)
 
 ---
 

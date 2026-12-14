@@ -10,7 +10,8 @@ const { createInterface } = require('node:readline')
 const root = path.resolve(__dirname, '..')
 const local = createRequire(path.resolve(process.env.RENDER_DEPS || root, 'package.json'))
 const { chromium } = local('playwright-core')
-const output = process.env.BOOKING_SHOTS
+const projectMode = process.argv[2] === '--junit'
+const output = projectMode ? undefined : process.env.BOOKING_SHOTS
 const forms = [
   ['desktop', 1280, 900], ['tablet', 820, 980], ['mobile', 390, 844], ['narrow', 320, 720]
 ]
@@ -113,9 +114,16 @@ async function verify(browser, url) {
 }
 
 async function main() {
+  assert(process.argv.length === 2 || (projectMode && process.argv.length === 4), 'Expected --junit <file>')
+  let service = path.join(root, 'examples/booking')
+  if (projectMode) {
+    const plan = JSON.parse(await fs.readFile('docs/context/PLAN.json', 'utf8'))
+    assert.equal(plan.profile, 'booking')
+    service = path.resolve('studio')
+  }
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'studio-browser-'))
-  const server = spawn(process.env.PYTHON || 'python', ['-B', 'examples/booking/server.py',
-    '--db', path.join(directory, 'studio.sqlite3')], { cwd: root, stdio: ['ignore', 'pipe', 'inherit'] })
+  const server = spawn(process.env.PYTHON || 'python', ['-B', 'server.py',
+    '--db', path.join(directory, 'studio.sqlite3')], { cwd: service, stdio: ['ignore', 'pipe', 'inherit'] })
   const closed = once(server, 'close')
   const lines = createInterface({ input: server.stdout })
   let browser
@@ -124,6 +132,11 @@ async function main() {
     assert.match(url || '', /^http:\/\/127\.0\.0\.1:\d+$/)
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
     await verify(browser, url)
+    if (projectMode) {
+      await fs.writeFile(process.argv[3],
+        '<testsuite tests="1"><testcase name="A08_keyboard_and_narrow_view"/></testsuite>\n',
+        { flag: 'wx' })
+    }
   } finally {
     lines.close()
     if (browser) await browser.close()

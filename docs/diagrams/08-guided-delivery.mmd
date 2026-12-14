@@ -1,0 +1,41 @@
+flowchart TB
+    INPUT(["手册链接 ＋ 一句业务想法"])
+    READ["读取统一入口和项目规则<br/>确认目标 · 权限 · 交付终点"]
+    MODE{"用户要做什么"}
+    REPORT(["只读答复 · 不写入"])
+    CHECK["核对版本和已有回执<br/>不重复已完成的动作"]
+    ASK["澄清会改变结果的选择<br/>能查的自己查 · 每轮最多三问"]
+    PICK{"下一项任务"}
+    DO["按需读专项技能<br/>实现一条用户路径"]
+    TEST["从真实入口验证<br/>工程 · 业务 · 实际交付物"]
+    RESULT{"本轮结果"}
+    FIX["保留失败 · 找到原因<br/>修复同类问题 · 重跑回归"]
+    BLOCK["记录阻塞与解除条件<br/>先做不受影响的部分"]
+    SAVE["更新任务和证据<br/>版本 · 动作 · 结果 · 下一步"]
+    REVIEW["核对全部承诺、授权与限制<br/>区分预览、交付包和真实上线"]
+    DONE(["交付可用入口和试用步骤<br/>列出实测、模拟与未完成项"])
+
+    INPUT --> READ --> MODE
+    MODE -->|只查| REPORT
+    MODE -->|接续| CHECK
+    MODE -->|新需求| ASK
+    CHECK & ASK --> PICK
+    PICK -->|能推进| DO --> TEST --> RESULT
+    RESULT -->|失败| FIX --> TEST
+    RESULT -->|受阻| BLOCK --> SAVE
+    RESULT -->|实测通过| SAVE
+    SAVE --> PICK
+    PICK -->|已到终点或仅剩阻塞| REVIEW --> DONE
+
+    classDef ink fill:#17365d,color:#fff,stroke:#17365d
+    classDef scope fill:#e6efff,stroke:#5685d6,color:#173d77
+    classDef work fill:#eee8ff,stroke:#8863d8,color:#472785
+    classDef evidence fill:#fff3d6,stroke:#d6a23c,color:#81540a
+    classDef result fill:#def6eb,stroke:#37a77b,color:#125d43
+    classDef stop fill:#ffe5e5,stroke:#df6060,color:#972727
+    class INPUT,READ ink
+    class MODE,ASK,CHECK scope
+    class DO,SAVE work
+    class PICK,TEST,RESULT,REVIEW evidence
+    class DONE,REPORT result
+    class FIX,BLOCK stop

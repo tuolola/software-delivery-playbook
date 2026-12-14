@@ -5,13 +5,14 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
 import struct
 import zlib
 
-from checkpoints import STAGES
+from checkpoints import STAGES, encode
 from coverage_table import summarize
-from profiles import BOOKING
-from studio_lab import ROOT, SAMPLE, bundle_bytes, require
+from profiles import BOOKING, make_plan
+from studio_lab import MEMBERS, ROOT, SAMPLE, bundle_bytes, require
 
 EVIDENCE = ROOT / "docs/evidence"
 SHOTS = {"booking-desktop.png": 1280, "booking-mobile.png": 390, "booking-narrow.png": 320,
@@ -73,3 +74,31 @@ def check_booking():
         text = (ROOT / file).read_text("utf8")
         for stage in STAGES:
             require(text.count(f"| {stage} ") == 1, file + " 缺阶段或重复 " + stage)
+
+
+def check_guided():
+    """Keep automatic execution, human assessments and external release claims distinct."""
+    trial = json.loads((EVIDENCE / "guided.json").read_text("utf8"))
+    fresh, existing = trial["new"], trial["existing"]
+    preview = json.loads((EVIDENCE / "preview.json").read_text("utf8"))
+    rows = (EVIDENCE / "guided-review.md").read_text("utf8")
+    assessments = re.findall(r"^\| ([0-9]{2}) \| (自查|说明省略) \| (.+?) \|$", rows, re.M)
+    raw = json.dumps(assessments, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    require(preview["assessment_sha256"] == hashlib.sha256(raw).hexdigest(), "阶段复核已改变，请重新核验")
+    plan = make_plan("booking", "")
+    files = {"studio/" + name: hashlib.sha256((SAMPLE / name).read_bytes()).hexdigest() for name in MEMBERS}
+    digest = hashlib.sha256(encode([plan, files])).hexdigest()
+    cases = sorted(key for _, cases in BOOKING.values() for key in cases)
+    require(fresh["snapshot"] == digest == preview["snapshot"] and preview["version"] == plan["version"],
+            "预览源码或计划已改变，需复核证据")
+    require(fresh["initial"] == 19 and fresh["unverified"] == 11 and fresh["stage_claims"] == 0
+            and fresh["browser"] and fresh["executed"] == preview["executed"] == cases,
+            "自动化演练的覆盖边界不符")
+    require(existing["before"] == "repair" and existing["invalidated_after_edit"]
+            and existing["unchanged_on_resume"] and existing["executed"] == ["A01", "A02"]
+            and existing["preserved"] == ["AGENTS.md", "docs/context/NOW.md"], "已有项目接续证据不完整")
+    require(preview["assessment"] == [n for n, k, _ in assessments if k == "自查"]
+            and preview["skipped_with_reason"] == ["01"] and len(assessments) == 11
+            and preview["strict_gaps"] == 0 and preview["repeat_read_unchanged"]
+            and preview["other_gaps"]["live"] == ["11", "12", "13"]
+            and not any(p["production_verified"] for p in (preview, fresh, existing)), "预览不能替代正式上线")

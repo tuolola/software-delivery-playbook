@@ -50,3 +50,5 @@ jobs:
         run: python3 -B -X utf8 -m unittest discover -s tools/insights -q
       - name: Rehearse isolated archive, inventory race and rollback
         run: python3 -B -X utf8 scripts/rehearse.py
+      - name: Rehearse fresh delivery and recovery of an existing project
+        run: python3 -B -X utf8 scripts/rehearse_guided.py

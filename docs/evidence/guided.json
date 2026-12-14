@@ -1,0 +1,39 @@
+{
+  "existing": {
+    "before": "repair",
+    "defect": "case and whitespace",
+    "executed": [
+      "A01",
+      "A02"
+    ],
+    "invalidated_after_edit": true,
+    "preserved": [
+      "AGENTS.md",
+      "docs/context/NOW.md"
+    ],
+    "production_verified": false,
+    "profile": "sdk",
+    "snapshot": "0b93f13f3043bb3a8b34354da9460e6cf576711b02e813c8f02fedd74a5a8c12",
+    "unchanged_on_resume": true,
+    "unverified": 11
+  },
+  "new": {
+    "browser": true,
+    "executed": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08"
+    ],
+    "initial": 19,
+    "production_verified": false,
+    "profile": "booking",
+    "snapshot": "b157d060d0342d76705ed67e2dd3d2501c5bd7889b90a5df74d570da52a57ca9",
+    "stage_claims": 0,
+    "unverified": 11
+  }
+}

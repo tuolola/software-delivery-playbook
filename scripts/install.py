@@ -11,6 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
+GUIDES = ("START_HERE.md", "workflows/discovery.md", "workflows/execution.md",
+          "workflows/verification.md", "workflows/recovery.md", "workflows/handoff.md")
 
 
 @dataclass(frozen=True)
@@ -76,6 +78,13 @@ def selected_sources(args: argparse.Namespace, rules: Path, skills: Path):
     for name in sorted(chosen):
         if not re.fullmatch("[a-z0-9-]+", name):
             raise ValueError(f"非法技能名 {name}")
+        if name == "product-delivery":
+            for guide in GUIDES:
+                path = ROOT / guide
+                check_path(path)
+                if not path.is_file():
+                    raise ValueError(f"交付入口缺少 {guide}")
+                yield path, skills / name / guide
         source = SKILLS / name
         check_path(source)
         for path in sorted(source.rglob("*")):
